@@ -1,11 +1,4 @@
-# Meli — Sarawakian Traditional Attire Rental & Handmade Crafts Platform
-
-## Member 1 Deliverables (Database + Category Management)
-- **ERD:** `docs/EditableMeliErd.drawio` and `docs/MeliERD.png` (11 normalized tables)
-- **Database Schema & Seed Data:** `meli_database/meli_db.sql` (`meli_db`)
-- **Database Connection:** `config/db.php` (`getDbConnection()` using PDO with prepared statements)
-- **Category Module:** `app/CategoryRepository.php`, `admin/categories.php`, and `partials/category_nav.php`
-- **Brand Stylesheet:** `assets/css/meli.css`
+# Meli — Sarawakian Traditional Attire Rental & Handmade Crafts Platform Setup
 
 ## Local Setup (XAMPP)
 1. Place the project folder at `C:\xampp\htdocs\meli\`.
