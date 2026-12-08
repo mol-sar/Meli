@@ -12,9 +12,7 @@ class CategoryRepository
         $this->db = $pdo ?? getDbConnection();
     }
 
-    /**
-     * Fetch all categories (including inactive) with product counts for the Admin panel.
-     */
+   //fetch all categories with product count
     public function getAllWithProductCount(): array
     {
         $sql = "
@@ -36,9 +34,7 @@ class CategoryRepository
         return $this->db->query($sql)->fetchAll();
     }
 
-    /**
-     * Fetch only active categories for storefront navigation and filtering.
-     */
+    //fetch active categories
     public function getActiveCategories(): array
     {
         $stmt = $this->db->prepare("
@@ -52,9 +48,7 @@ class CategoryRepository
         return $stmt->fetchAll();
     }
 
-    /**
-     * Find a single category by ID.
-     */
+    //find using id
     public function findById(int $categoryId): ?array
     {
         $stmt = $this->db->prepare("
@@ -66,9 +60,7 @@ class CategoryRepository
         return $row ?: null;
     }
 
-    /**
-     * Create a new category and write an entry to admin_audit_logs.
-     */
+    //create
     public function create(string $name, string $type, string $description, int $adminId): int
     {
         $this->db->beginTransaction();
@@ -102,9 +94,7 @@ class CategoryRepository
         }
     }
 
-    /**
-     * Update an existing category and log old vs. new values.
-     */
+    //update
     public function update(int $categoryId, string $name, string $type, string $description, int $status, int $adminId): bool
     {
         $existing = $this->findById($categoryId);
@@ -153,10 +143,32 @@ class CategoryRepository
             throw $e;
         }
     }
+    
+    public function delete(int $categoryId, int $adminId): bool
+    {
+        $existing = $this->findById($categoryId);
+        if (!$existing) {
+            return false;
+        }
 
-    /**
-     * Record an accountability entry in admin_audit_logs.
-     */
+        $this->db->beginTransaction();
+
+        try {
+            $stmt = $this->db->prepare("DELETE FROM categories WHERE category_id = :id");
+            $stmt->execute([':id' => $categoryId]);
+
+            $oldSummary = sprintf('%s (%s)', $existing['category_name'], $existing['category_type']);
+            $this->logAudit($adminId, $categoryId, 'DELETE_CATEGORY', $oldSummary, null);
+
+            $this->db->commit();
+            return true;
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
+   
     private function logAudit(int $adminId, int $targetId, string $actionType, ?string $oldValue, ?string $newValue): void
     {
         $stmt = $this->db->prepare("
