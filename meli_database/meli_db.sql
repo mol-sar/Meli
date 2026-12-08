@@ -1,8 +1,3 @@
--- ============================================================================
--- Meli E-Commerce Database Schema & Seed Data
--- Platform: Sarawakian Traditional Attire Rental & Handmade Crafts Store
--- Engine: MySQL 8.0+ / MariaDB 10.4+ (InnoDB, utf8mb4)
--- ============================================================================
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -14,7 +9,7 @@ CREATE DATABASE IF NOT EXISTS `meli_db`
 
 USE `meli_db`;
 
--- Drop child tables first if re-importing
+--Drop child tables first if re-importing
 DROP TABLE IF EXISTS `admin_audit_logs`;
 DROP TABLE IF EXISTS `payments`;
 DROP TABLE IF EXISTS `rental_bookings`;
@@ -27,9 +22,8 @@ DROP TABLE IF EXISTS `products`;
 DROP TABLE IF EXISTS `categories`;
 DROP TABLE IF EXISTS `users`;
 
--- ============================================================================
--- 1. USERS (Members & Admins)
--- ============================================================================
+
+-- 1. USERS 
 CREATE TABLE `users` (
   `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `full_name` VARCHAR(100) NOT NULL,
@@ -47,9 +41,8 @@ CREATE TABLE `users` (
   UNIQUE KEY `uk_users_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 2. CATEGORIES (Sarawak Attire, Accessories & Handmade Crafts)
--- ============================================================================
+
+-- 2. CATEGORIES 
 CREATE TABLE `categories` (
   `category_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `category_name` VARCHAR(100) NOT NULL,
@@ -62,9 +55,7 @@ CREATE TABLE `categories` (
   UNIQUE KEY `uk_categories_name` (`category_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 3. PRODUCTS (Catalog Entries)
--- ============================================================================
+-- 3. PRODUCTS 
 CREATE TABLE `products` (
   `product_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `category_id` INT UNSIGNED NOT NULL,
@@ -87,9 +78,8 @@ CREATE TABLE `products` (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 4. PRODUCT VARIANTS (Sizes & Separate Rental vs. Retail Stock Pools)
--- ============================================================================
+
+-- 4. PRODUCT VARIANTS 
 CREATE TABLE `product_variants` (
   `variant_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `product_id` INT UNSIGNED NOT NULL,
@@ -107,9 +97,8 @@ CREATE TABLE `product_variants` (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 5. CARTS (Active Shopping Carts for Guests & Members)
--- ============================================================================
+
+-- 5. CARTS 
 CREATE TABLE `carts` (
   `cart_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` INT UNSIGNED DEFAULT NULL,
@@ -124,9 +113,8 @@ CREATE TABLE `carts` (
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 6. CART ITEMS (Selected Items, Quantities & Requested Rental Dates)
--- ============================================================================
+
+-- 6. CART ITEMS 
 CREATE TABLE `cart_items` (
   `cart_item_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `cart_id` INT UNSIGNED NOT NULL,
@@ -149,9 +137,8 @@ CREATE TABLE `cart_items` (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 7. ORDERS (Order Lifecycle & Totals)
--- ============================================================================
+
+-- 7. ORDERS 
 CREATE TABLE `orders` (
   `order_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` INT UNSIGNED NOT NULL,
@@ -178,9 +165,8 @@ CREATE TABLE `orders` (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 8. ORDER ITEMS (M:N Junction with Saved Price/Size/Deposit Snapshots)
--- ============================================================================
+
+-- 8. ORDER ITEMS 
 CREATE TABLE `order_items` (
   `order_item_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `order_id` INT UNSIGNED NOT NULL,
@@ -205,9 +191,8 @@ CREATE TABLE `order_items` (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 9. RENTAL BOOKINGS (Rental Window, 3-Day Buffer, Returns & Penalties)
--- ============================================================================
+
+-- 9. RENTAL BOOKINGS 
 CREATE TABLE `rental_bookings` (
   `booking_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `order_item_id` INT UNSIGNED NOT NULL,
@@ -225,9 +210,7 @@ CREATE TABLE `rental_bookings` (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 10. PAYMENTS (Dummy Checkout Payment Records)
--- ============================================================================
+-- 10. PAYMENTS 
 CREATE TABLE `payments` (
   `payment_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `order_id` INT UNSIGNED NOT NULL,
@@ -245,9 +228,8 @@ CREATE TABLE `payments` (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- 11. ADMIN AUDIT LOGS (Accountability Trail for Admin Edits)
--- ============================================================================
+
+-- 11. ADMIN AUDIT LOGS 
 CREATE TABLE `admin_audit_logs` (
   `audit_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `admin_id` INT UNSIGNED NOT NULL,
@@ -265,9 +247,8 @@ CREATE TABLE `admin_audit_logs` (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================================
--- SEED DATA
--- ============================================================================
+
+-- DUMMY DATA
 
 -- 1. Test Users (Password for both accounts: Meli@2026)
 -- Generated with PHP password_hash('Meli@2026', PASSWORD_DEFAULT)
