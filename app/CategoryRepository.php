@@ -143,7 +143,7 @@ class CategoryRepository
             throw $e;
         }
     }
-    
+    //delete
     public function delete(int $categoryId, int $adminId): bool
     {
         $existing = $this->findById($categoryId);
@@ -168,7 +168,7 @@ class CategoryRepository
         }
     }
 
-   
+   //logAudit
     private function logAudit(int $adminId, int $targetId, string $actionType, ?string $oldValue, ?string $newValue): void
     {
         $stmt = $this->db->prepare("
