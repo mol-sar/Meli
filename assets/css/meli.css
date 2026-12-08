@@ -1,0 +1,261 @@
+:root {
+    --meli-crimson: #6D0808;
+    --meli-maroon-dark: #2D0000;
+    --meli-sage: #757D6F;
+    --meli-ivory: #EEEAD7;
+    --meli-ivory-bright: #F7F4E8;
+    --meli-border: #C9C3AD;
+    --meli-text: #2D0000;
+    --meli-text-muted: #555C50;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Dingios', 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--meli-ivory);
+    color: var(--meli-text);
+    line-height: 1.5;
+}
+
+h1, h2, h3, .brand-display {
+    font-family: 'TAN Twinkle', Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.4px;
+}
+
+.meli-header {
+    background-color: var(--meli-crimson);
+    color: var(--meli-ivory);
+    padding: 1rem 2rem;
+    border-bottom: 3px solid var(--meli-maroon-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.meli-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--meli-ivory);
+}
+
+.meli-brand img {
+    height: 42px;
+    width: auto;
+    display: block;
+}
+
+.meli-header-tag {
+    color: var(--meli-ivory);
+    font-size: 0.9rem;
+    opacity: 0.92;
+}
+
+.meli-container {
+    max-width: 1120px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+    .meli-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.meli-card {
+    background-color: var(--meli-ivory-bright);
+    border: 1px solid var(--meli-border);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.meli-card h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--meli-crimson);
+    border-bottom: 1px solid var(--meli-border);
+    padding-bottom: 0.5rem;
+}
+
+label {
+    display: block;
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    color: var(--meli-maroon-dark);
+    font-weight: 600;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.55rem 0.7rem;
+    background-color: #FFFFFF;
+    border: 1px solid var(--meli-border);
+    border-radius: 5px;
+    color: var(--meli-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--meli-sage);
+    border-color: var(--meli-crimson);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 1.1rem;
+    padding: 0.6rem 1.15rem;
+    background-color: var(--meli-crimson);
+    color: var(--meli-ivory);
+    font-weight: 600;
+    border: 1px solid var(--meli-maroon-dark);
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.btn:hover {
+    background-color: var(--meli-maroon-dark);
+}
+
+.btn-secondary {
+    background-color: var(--meli-sage);
+    color: var(--meli-ivory);
+    border-color: var(--meli-sage);
+    margin-left: 0.4rem;
+}
+
+.btn-secondary:hover {
+    background-color: var(--meli-maroon-dark);
+    border-color: var(--meli-maroon-dark);
+}
+
+.alert {
+    grid-column: 1 / -1;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.alert-success {
+    background-color: #E3EAE0;
+    border: 1px solid var(--meli-sage);
+    color: var(--meli-maroon-dark);
+}
+
+.alert-error {
+    background-color: #F6E0E0;
+    border: 1px solid var(--meli-crimson);
+    color: var(--meli-maroon-dark);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.65rem 0.6rem;
+    border-bottom: 1px solid var(--meli-border);
+    vertical-align: top;
+}
+
+th {
+    color: var(--meli-maroon-dark);
+    font-weight: 700;
+    background-color: rgba(117, 125, 111, 0.14);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-active {
+    background-color: var(--meli-sage);
+    color: var(--meli-ivory);
+}
+
+.badge-inactive {
+    background-color: var(--meli-maroon-dark);
+    color: var(--meli-ivory);
+}
+
+.badge-type {
+    background-color: var(--meli-ivory);
+    color: var(--meli-crimson);
+    border: 1px solid var(--meli-border);
+}
+
+.action-link {
+    color: var(--meli-crimson);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+    color: var(--meli-maroon-dark);
+}
+
+/* Storefront Category Navigation Bar */
+.meli-category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--meli-ivory-bright);
+    border-bottom: 1px solid var(--meli-border);
+}
+
+.cat-pill {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--meli-border);
+    background-color: var(--meli-ivory);
+    color: var(--meli-maroon-dark);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+    background-color: var(--meli-crimson);
+    color: var(--meli-ivory);
+    border-color: var(--meli-crimson);
+}
