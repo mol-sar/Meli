@@ -259,3 +259,51 @@ th {
     color: var(--meli-ivory);
     border-color: var(--meli-crimson);
 }
+
+/* Main website header */
+.meli-header {
+    background-color: var(--meli-ivory-bright);
+    color: var(--meli-crimson);
+    padding: 0.8rem 5%;
+    border-bottom: 1px solid var(--meli-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.meli-brand img {
+    height: 65px;
+    width: auto;
+    display: block;
+}
+
+.meli-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.meli-nav a {
+    color: var(--meli-maroon-dark);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.meli-nav a:hover {
+    color: var(--meli-crimson);
+}
+
+@media (max-width: 600px) {
+    .meli-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .meli-nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
