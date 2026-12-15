@@ -1,7 +1,7 @@
 
 <header class="meli-header">
     <a href="index.php" class="meli-brand">
-        <img src="assets/images/meli-logo.png" alt="Meli logo">
+        <img src="assets\css/images/meli-logo.png" alt="Meli logo">
     </a>
 
     <nav class="meli-nav">

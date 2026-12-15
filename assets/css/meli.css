@@ -307,3 +307,674 @@ th {
         justify-content: center;
     }
 }
+
+/* ==============================
+   HOMEPAGE
+============================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 5rem 8%;
+    background-color: var(--meli-ivory);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label,
+.section-label {
+    color: var(--meli-sage);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.15;
+    margin: 1rem 0;
+    color: var(--meli-crimson);
+}
+
+.hero-content > p:not(.hero-label) {
+    color: var(--meli-text-muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.hero-image-placeholder {
+    min-height: 350px;
+    background-color: #DDD5C5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--meli-text-muted);
+}
+
+
+/* General Sections */
+
+.home-section,
+.featured-section {
+    padding: 4rem 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-heading h2,
+.home-about h2 {
+    color: var(--meli-crimson);
+    font-size: 2.2rem;
+    margin: 0.5rem 0;
+}
+
+.section-heading > p:last-child {
+    color: var(--meli-text-muted);
+}
+
+
+/* Category Cards */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.category-card {
+    text-decoration: none;
+    color: var(--meli-text);
+}
+
+.category-image-placeholder {
+    height: 220px;
+    background-color: #DDD5C5;
+    margin-bottom: 1rem;
+}
+
+.category-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.category-card span {
+    color: var(--meli-crimson);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* Featured Products */
+
+.featured-section {
+    background-color: var(--meli-ivory-bright);
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.featured-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--meli-border);
+}
+
+.product-image-placeholder {
+    height: 240px;
+    background-color: #DDD5C5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--meli-text-muted);
+}
+
+.featured-info {
+    padding: 1rem;
+}
+
+.product-category {
+    color: var(--meli-sage);
+    font-size: 0.8rem;
+}
+
+.featured-info h3 {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.product-price {
+    color: var(--meli-crimson);
+    font-weight: 700;
+}
+
+.product-link {
+    color: var(--meli-crimson);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.view-all {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+
+/* About Section */
+
+.home-about {
+    padding: 5rem 15%;
+    text-align: center;
+    background-color: var(--meli-ivory);
+}
+
+.home-about p:not(.section-label) {
+    max-width: 650px;
+    margin: 1rem auto 1.5rem;
+    line-height: 1.8;
+    color: var(--meli-text-muted);
+}
+
+
+/* Footer */
+
+.meli-footer {
+    padding: 2.5rem;
+    text-align: center;
+    background-color: var(--meli-maroon-dark);
+    color: var(--meli-ivory);
+}
+
+.meli-footer h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.meli-footer p {
+    font-size: 0.85rem;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+    .category-grid,
+    .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .category-grid,
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 3rem 6%;
+    }
+
+    .home-section,
+    .featured-section {
+        padding: 3rem 6%;
+    }
+
+    .home-about {
+        padding: 3rem 8%;
+    }
+}
+/* Subtle paper-like background */
+body {
+    background-color: var(--meli-ivory);
+    background-image:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 255, 255, 0.35) 0,
+            transparent 40%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(109, 8, 8, 0.018) 0,
+            rgba(109, 8, 8, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+}
+.featured-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(45, 0, 0, 0.12);
+}
+
+.featured-card h3 {
+    transition: color 0.3s ease;
+}
+
+.featured-card:hover h3 {
+    color: var(--meli-crimson);
+}
+/* Hero Image */
+.hero-image {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.04);
+}
+
+/* ========================================
+   HERO BANNER - EDITORIAL LAYOUT
+======================================== */
+
+.hero-banner {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    padding: 5rem 8%;
+    overflow: hidden;
+    background-color: var(--meli-ivory);
+}
+
+/* Background photograph */
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/typography-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.75;
+    z-index: 0;
+}
+
+/* Ivory overlay for readability */
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(247, 244, 232, 0.25);
+    z-index: 0;
+}
+
+/* Hero text */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0;
+}
+
+/* Small introductory label */
+.hero-content .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--meli-crimson);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Main heading */
+.hero-content h1 {
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    line-height: 1.15;
+    color: var(--meli-crimson);
+    margin: 1rem 0;
+}
+
+/* Description */
+.hero-content p {
+    color: var(--meli-maroon-dark);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 480px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .hero-banner {
+        min-height: 550px;
+        padding: 4rem 7%;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+}
+
+/* ========================================
+   MELI PRODUCT CATALOGUE
+======================================== */
+
+.catalogue-page {
+    min-height: 100vh;
+    background-color: var(--meli-ivory);
+}
+
+/* Catalogue introduction */
+.catalogue-intro {
+    position: relative;
+    text-align: center;
+    padding: 5rem 8% 4rem;
+    background-color: var(--meli-maroon-dark);
+    color: var(--meli-ivory-bright);
+}
+
+.catalogue-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--meli-sage);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.catalogue-intro .catalogue-label {
+    color: #C9A58D;
+}
+
+.catalogue-intro h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: normal;
+    margin: 0 0 1rem;
+    color: var(--meli-ivory-bright);
+}
+
+.catalogue-intro > p:last-child {
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #E2D6C8;
+    font-size: 0.95rem;
+}
+
+/* Main catalogue container */
+.catalogue-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 6%;
+}
+
+/* Section heading */
+.catalogue-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--meli-border);
+    padding-bottom: 1.5rem;
+}
+
+.catalogue-heading h2 {
+    font-size: 2.2rem;
+    margin: 0;
+    color: var(--meli-crimson);
+}
+
+.catalogue-count {
+    color: var(--meli-text-muted);
+    font-size: 0.85rem;
+}
+
+/* Search and filter toolbar */
+.catalogue-filters {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1.3fr auto auto;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+    align-items: center;
+}
+
+.catalogue-filters input,
+.catalogue-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    background-color: var(--meli-ivory-bright);
+    border: 1px solid var(--meli-border);
+    border-radius: 2px;
+    color: var(--meli-text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.catalogue-filters input:focus,
+.catalogue-filters select:focus {
+    border-color: var(--meli-crimson);
+}
+
+.catalogue-filters .btn {
+    padding: 0.85rem 1.3rem;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-reset {
+    color: var(--meli-crimson);
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.filter-reset:hover {
+    text-decoration: underline;
+}
+
+/* Product grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+}
+
+/* Individual product card */
+.product-card {
+    min-width: 0;
+    background-color: transparent;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image-link {
+    display: block;
+    text-decoration: none;
+    overflow: hidden;
+    background-color: #E3DDCE;
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #E3DDCE;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+/* Product information */
+.product-info {
+    padding: 1rem 0.1rem;
+}
+
+.product-category {
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--meli-sage);
+    margin: 0 0 0.5rem;
+}
+
+.product-info h3 {
+    font-size: 1.15rem;
+    font-weight: normal;
+    line-height: 1.4;
+    color: var(--meli-crimson);
+    margin: 0 0 0.7rem;
+}
+
+.product-price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin: 0 0 0.8rem;
+    color: var(--meli-maroon-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.product-price p {
+    margin: 0;
+}
+
+.product-view-link {
+    display: inline-block;
+    padding-bottom: 3px;
+    color: var(--meli-crimson);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--meli-crimson);
+    transition: opacity 0.3s ease;
+}
+
+.product-view-link:hover {
+    opacity: 0.65;
+}
+
+/* Empty search results */
+.catalogue-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem 1rem;
+    color: var(--meli-text-muted);
+}
+
+.catalogue-empty h3 {
+    font-size: 1.8rem;
+    color: var(--meli-crimson);
+}
+
+/* Pagination */
+.catalogue-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--meli-border);
+    font-size: 0.85rem;
+}
+
+.catalogue-pagination a {
+    color: var(--meli-crimson);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.catalogue-pagination a:hover {
+    text-decoration: underline;
+}
+
+.catalogue-pagination span {
+    color: var(--meli-text-muted);
+}
+
+/* ========================================
+   RESPONSIVE CATALOGUE
+======================================== */
+
+@media (max-width: 1000px) {
+    .catalogue-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .catalogue-intro {
+        padding: 3.5rem 7%;
+    }
+
+    .catalogue-container {
+        padding: 3rem 6%;
+    }
+
+    .catalogue-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .catalogue-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .catalogue-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1rem;
+    }
+
+    .product-info h3 {
+        font-size: 1rem;
+    }
+
+    .catalogue-pagination {
+        gap: 1rem;
+    }
+}
