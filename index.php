@@ -22,6 +22,7 @@ $featuredProducts = $productRepository->getCatalogue(
 
     <link rel="stylesheet" href="assets/css/meli.css">
 </head>
+
 <body>
 
     <?php include 'partials/header.php'; ?>
@@ -43,45 +44,58 @@ $featuredProducts = $productRepository->getCatalogue(
             </section>
 
 
-        <!-- Categories Section -->
-        <section class="home-section">
-            <div class="section-heading">
-                <p class="section-label">EXPLORE MELI</p>
-                <h2>Our Collections</h2>
-                <p>Explore the artistry and craftsmanship of Sarawak.</p>
-            </div>
+            <!-- Categories Section -->
+            <section class="home-section collections-section">
+                <div class="section-heading">
+                    <p class="section-label">EXPLORE MELI · 01—04</p>
+                    <h2>Crafted through generations.</h2>
+                    <p>
+                        Discover the traditions, materials and artistry
+                        behind Sarawak's handmade treasures.
+                    </p>
+                </div>
 
-            <div class="category-grid">
+                <div class="category-grid">
 
-                <a href="products.php" class="category-card">
-                    <div class="category-image-placeholder"></div>
-                    <h3>Traditional Textiles</h3>
-                    <span>Explore Collection →</span>
-                </a>
+                    <a href="products.php?category=1" class="category-card">
+                        <span class="category-number">01</span>
+                        <div class="category-card-content">
+                            <h3>Traditional Textiles</h3>
+                            <p>Woven stories, intricate patterns and heritage fabrics.</p>
+                        </div>
+                        <span class="category-arrow">↗</span>
+                    </a>
 
-                <a href="products.php" class="category-card">
-                    <div class="category-image-placeholder"></div>
-                    <h3>Traditional Beadwork</h3>
-                    <span>Explore Collection →</span>
-                </a>
+                    <a href="products.php?category=2" class="category-card">
+                        <span class="category-number">02</span>
+                        <div class="category-card-content">
+                            <h3>Traditional Beadwork</h3>
+                            <p>Colourful details and intricate handmade adornments.</p>
+                        </div>
+                        <span class="category-arrow">↗</span>
+                    </a>
 
-                <a href="products.php" class="category-card">
-                    <div class="category-image-placeholder"></div>
-                    <h3>Rattan & Woven Crafts</h3>
-                    <span>Explore Collection →</span>
-                </a>
+                    <a href="products.php?category=3" class="category-card">
+                        <span class="category-number">03</span>
+                        <div class="category-card-content">
+                            <h3>Rattan & Woven Crafts</h3>
+                            <p>Natural materials shaped into everyday treasures.</p>
+                        </div>
+                        <span class="category-arrow">↗</span>
+                    </a>
 
-                <a href="products.php" class="category-card">
-                    <div class="category-image-placeholder"></div>
-                    <h3>Wood Carvings</h3>
-                    <span>Explore Collection →</span>
-                </a>
+                    <a href="products.php?category=4" class="category-card">
+                        <span class="category-number">04</span>
+                        <div class="category-card-content">
+                            <h3>Wood Carvings</h3>
+                            <p>Sculptural forms inspired by Sarawak's cultural heritage.</p>
+                        </div>
+                        <span class="category-arrow">↗</span>
+                    </a>
 
-            </div>
-        </section>
+                </div>
+            </section>
 
-
-       
         <!-- Featured Products Section -->
         <section class="featured-section">
             <div class="section-heading">
@@ -96,9 +110,16 @@ $featuredProducts = $productRepository->getCatalogue(
 
                     <div class="featured-card">
 
-                        <div class="product-image-placeholder">
-                            <span>Product Image</span>
-                        </div>
+                            <a href="product-details.php?id=<?= (int)$product['product_id'] ?>"
+                            class="featured-image"
+                            style="display:block; width:220px; height:220px; overflow:hidden; margin:0 auto;">
+
+                                <img
+                                    src="<?= htmlspecialchars($product['image_path']) ?>"
+                                    alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                    style="width:100%; height:100%; object-fit:cover; display:block;"
+                                >
+                            </a>
 
                         <div class="featured-info">
 
@@ -156,13 +177,11 @@ $featuredProducts = $productRepository->getCatalogue(
 
     </main>
 
-
-    <!-- Footer -->
     <footer class="meli-footer">
         <h2>meli.</h2>
         <p>Discover Sarawak's heritage.</p>
         <p>&copy; <?php echo date('Y'); ?> Meli. All rights reserved.</p>
     </footer>
-
+<script src="assets\css/js/meli.js"></script>
 </body>
 </html>
