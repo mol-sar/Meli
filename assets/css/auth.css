@@ -28,7 +28,7 @@ body {
 .auth-container h1 {
     text-align: center;
     margin-bottom: 10px;
-    color: #68452f;
+    color: #6d0808;
 }
 
 .auth-container > p {
@@ -69,13 +69,13 @@ body {
 .auth-container textarea:focus,
 .auth-container select:focus {
     outline: none;
-    border-color: #9b6b45;
+    border-color: #2d0000;
 }
 
 .auth-container button {
     margin-top: 25px;
     padding: 13px;
-    background: #80563a;
+    background: #6d0808;
     color: white;
     border: none;
     border-radius: 6px;
@@ -84,11 +84,11 @@ body {
 }
 
 .auth-container button:hover {
-    background: #60402c;
+    background: #6d0808;
 }
 
 .auth-container a {
-    color: #80563a;
+    color: #6d0808;
     font-weight: bold;
     text-decoration: none;
 }
