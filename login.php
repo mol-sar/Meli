@@ -17,9 +17,11 @@ if(isset($_GET['registered']) && $_GET['registered'] === '1') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     if(!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
         $error = 'Invalid request. Please refresh the page and try again.';
     } else {
+
         $email = strtolower(trim($_POST['email'] ?? ''));
         $password = $_POST['password'] ?? '';
 
@@ -35,16 +37,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['full_name'] = $user['full_name'];
                 $_SESSION['email'] = $user['email'];
                 $_SESSION['role'] = $user['role'];
+
                 if ($user['role'] === 'admin'){
                     header('Location: admin/index.php');
                 } else {
                     header('Location: index.php');
                 }
+
                 exit;
             }
-        }
-    
-    } else {
+        } else {
         $error = 'Invalid email or password.';
     }
 }
@@ -76,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <form method="POST">
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-        
+
         <label>Email</label>
         <input type="email" name="email" required>
 
