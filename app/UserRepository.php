@@ -9,7 +9,7 @@ class UserRepository
 
     public function __construct()
     {
-        $this->db = $pdo ?? getDbConnection();
+        $this->db = getDbConnection();
     }
 
     public function findByEmail(string $email) : ?array
@@ -19,7 +19,7 @@ class UserRepository
         );
 
         $stmt->execute([
-            ' :email' => strtolower(trim($email))
+            ':email' => strtolower(trim($email))
         ]);
 
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -38,7 +38,7 @@ class UserRepository
         return $user ?: null;
     }
 
-    public function regsiter(array $data) : bool 
+    public function register(array $data) : bool 
     {
         $sql = "INSERT INTO users (full_name, email, contact_number, delivery_address, postcode, city, state, password, role, account_status)
         VALUES (:name, :email, :contact, :address, :postcode, :city, :state, :password, 'member',1)";
