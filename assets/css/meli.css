@@ -308,7 +308,7 @@ th {
     }
 }
 
-meli-nav form {
+.meli-nav form {
     display: inline-flex;
     align-items: center;
     margin: 0;
