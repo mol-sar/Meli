@@ -1,12 +1,15 @@
 <?php
 declare(strict_types=1);
 
-session_start();
+require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../config/auth.php';
 
-if (($_SESSION['role'] ?? '') !== 'admin') {
-    http_response_code(403);
-    exit('Access denied. Admin privileges required.');
+if (!isLoggedIn()) {
+    header('Location: ../login.php');
+    exit;
 }
+
+requireAdmin();
 ?>
 <!DOCTYPE html>
 <html lang="en">
