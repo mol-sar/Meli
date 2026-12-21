@@ -14,7 +14,6 @@ function getDbConnection(): PDO
     }
 
     $host = getenv('DB_HOST') ?: '127.0.0.1';
-    $port = getenv('DB_PORT') ?: '3306';
     $dbName = getenv('DB_NAME') ?: 'meli_db';
     $username = getenv('DB_USER') ?: 'root';
     $password = getenv('DB_PASS') ?: '';
