@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <select name="state" required>
             <option value="">Select State</option>
             <?php 
-            $state = [
+            $states = [
                         'Johor', 'Kedah', 'Kelantan', 'Melaka', 
                         'Negeri Sembilan', 'Pahang', 'Penang', 
                         'Perak', 'Perlis', 'Sabah', 'Sarawak',
