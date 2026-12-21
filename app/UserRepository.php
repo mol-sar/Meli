@@ -9,8 +9,7 @@ class UserRepository
 
     public function __construct()
     {
-        global $pdo;
-        $this->db = $pdo;
+        $this->db = $pdo ?? getDbConnection();
     }
 
     public function findByEmail(string $email) : ?array
