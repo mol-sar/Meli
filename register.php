@@ -15,14 +15,6 @@ $postcode = '';
 $city = '';
 $state = '';
 
-$state = [
-    'Johor', 'Kedah', 'Kelantan', 'Melaka', 
-    'Negeri Sembilan', 'Pahang', 'Penang', 
-    'Perak', 'Perlis', 'Sabah', 'Sarawak',
-    'Selangor', 'Terengganu', 'Kuala Lumpur',
-    'Putrajaya', 'Labuan'
-];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $fullName = trim($_POST['full_name'] ?? '');
@@ -160,7 +152,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label>State</label>
         <select name="state" required>
             <option value="">Select State</option>
-            <?php foreach ($states as $s):
+            <?php 
+            $state = [
+                        'Johor', 'Kedah', 'Kelantan', 'Melaka', 
+                        'Negeri Sembilan', 'Pahang', 'Penang', 
+                        'Perak', 'Perlis', 'Sabah', 'Sarawak',
+                        'Selangor', 'Terengganu', 'Kuala Lumpur',
+                        'Putrajaya', 'Labuan'
+                    ];
+            foreach ($states as $s):
             ?>
                 <option value="<?= e($s) ?>"
                     <?= $state === $s ? 'selected' : '' ?>>
