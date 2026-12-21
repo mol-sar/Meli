@@ -13,6 +13,8 @@ require_once __DIR__ . '/../config/auth.php';
         <a href="about.php">About Us</a>
         <a href="cart.php">Cart</a>
 
+        <?php if (isLoggedIn()): ?>
+
         <?php if(($_SESSION['role'] ?? '') === 'member'): ?>
             <a href="profile.php">My Profile</a>
             <?php endif; ?>
