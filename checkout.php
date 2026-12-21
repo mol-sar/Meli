@@ -6,7 +6,7 @@ meli_start_session();
 
 $userId = meli_current_user_id();
 if ($userId === null) {
-    header('Location: /meli/login.php?redirect=' . urlencode('/meli/checkout.php'));
+    header('Location: login.php?redirect=' . urlencode('checkout.php'));
     exit;
 }
 
@@ -16,7 +16,7 @@ $cart = meli_fetch_cart_items($pdo, $cartId);
 
 if (empty($cart['items'])) {
     $_SESSION['cart_error'] = 'Add at least one item before checking out.';
-    header('Location: /meli/cart.php');
+    header('Location: cart.php');
     exit;
 }
 
@@ -31,7 +31,7 @@ $member = $userStmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$member || (int) $member['account_status'] !== 1) {
     $_SESSION['checkout_error'] = 'Your account is inactive or could not be verified.';
-    header('Location: /meli/cart.php');
+    header('Location: cart.php');
     exit;
 }
 
@@ -50,6 +50,42 @@ $hasStockIssue = false;
     <title>Checkout | Meli</title>
     <link rel="stylesheet" href="/meli/assets/css/meli.css">
     <style>
+        body {
+            background-color: #f6f1e7;
+            color: #2c1e1c;
+        }
+        .meli-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 24px;
+            background-color: #f6f1e7;
+            border-bottom: 1px solid #e2d8c8;
+        }
+
+        .meli-brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .meli-brand img {
+            height: 42px !important;
+            width: auto !important;
+            max-width: 180px !important;
+            object-fit: contain;
+            display: block;
+        }
+
+        .meli-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
         .meli-checkout-wrap {
             max-width: 980px;
             margin: 40px auto;
@@ -68,13 +104,13 @@ $hasStockIssue = false;
         .meli-alert-err {
             grid-column: 1 / -1;
             background: #fff1f4;
-            border: 1px solid #b0578d;
-            color: #7a1c4b;
+            border: 1px solid #2c1e1c;
+            color: #2c1e1c;
             padding: 12px 16px;
             border-radius: 8px;
         }
         .meli-muted {
-            color: #6e274f;
+            color: #2c1e1c;
             font-size: 0.94rem;
             margin-top: 4px;
         }
@@ -98,14 +134,14 @@ $hasStockIssue = false;
             background: #fff;
         }
         .meli-radio input {
-            accent-color: #b0578d;
+            accent-color: #2c1e1c;
         }
         .meli-btn {
             width: 100%;
             padding: 12px 18px;
             border-radius: 8px;
             border: none;
-            background: #b0578d;
+            background: #2c1e1c;
             color: #ffffff;
             font-weight: 700;
             font-size: 1rem;
@@ -135,7 +171,7 @@ $hasStockIssue = false;
         .meli-back {
             display: inline-block;
             margin-top: 14px;
-            color: #b0578d;
+            color: #2c1e1c;
             text-decoration: none;
             font-weight: 600;
         }
@@ -165,7 +201,7 @@ $hasStockIssue = false;
             <small><?= htmlspecialchars($member['email']) ?> · <?= htmlspecialchars($member['contact_number']) ?></small>
         </div>
 
-        <form method="POST" action="/meli/checkout_process.php" id="checkoutForm">
+        <form method="POST" action="checkout_process.php" id="checkoutForm">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
 
             <h2 style="font-size:1.1rem;">Payment Method</h2>
@@ -242,7 +278,7 @@ $hasStockIssue = false;
             <strong>RM <?= number_format($cart['grand_total'], 2) ?></strong>
         </div>
 
-        <a href="/meli/cart.php" class="meli-back">← Back to Cart</a>
+        <a href="cart.php" class="meli-back">← Back to Cart</a>
     </aside>
 </main>
 </body>

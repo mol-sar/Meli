@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !meli_verify_csrf($_POST['csrf_toke
 
 $userId = meli_current_user_id();
 if ($userId === null) {
-    header('Location: /meli/login.php?redirect=' . urlencode('/meli/checkout.php'));
+    header('Location: login.php?redirect=' . urlencode('checkout.php'));
     exit;
 }
 
@@ -19,7 +19,7 @@ $allowedMethods = ['FPX Online Banking', 'DuitNow QR', 'Card', 'E-Wallet'];
 $paymentMethod = $_POST['payment_method'] ?? '';
 if (!in_array($paymentMethod, $allowedMethods, true)) {
     $_SESSION['checkout_error'] = 'Please select a valid payment method.';
-    header('Location: /meli/checkout.php');
+    header('Location: checkout.php');
     exit;
 }
 
@@ -225,7 +225,7 @@ try {
 
         echo "<script>
         alert('Success! Your order {$orderNumber} is confirmed.');
-        window.location.href = '/meli/products.php';
+        window.location.href = 'products.php';
     </script>";
     exit;
     
@@ -234,6 +234,6 @@ try {
         $pdo->rollBack();
     }
     $_SESSION['checkout_error'] = $e->getMessage();
-    header('Location: /meli/checkout.php');
+    header('Location: checkout.php');
     exit;
 }

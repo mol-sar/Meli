@@ -141,5 +141,5 @@ try {
     $_SESSION['cart_error'] = $e->getMessage();
 }
 
-header('Location: /meli/cart.php');
+header('Location: cart.php');
 exit;
