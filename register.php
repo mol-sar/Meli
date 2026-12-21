@@ -24,6 +24,10 @@ $states = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    if(!verifyCsrfToken($_POST['full_name'] ?? '')) {
+        $errors[] = 'Invalid request. Please refresh the page and try again.';
+    }
+
     $fullName = trim($_POST['full_name'] ?? '');
     $email = strtolower(trim($_POST['email'] ?? ''));
     $contact = trim($_POST['contact_number'] ?? '');
@@ -96,7 +100,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
 
             } catch (PDOException $e) {
+                if($e->getCode() === '23000') {
+                    $errors[] = 'This email is already registered.';
+                } else {
                 $errors[] = 'Registration failed. Please try again.';
+                }
             }
         }
     }
@@ -125,6 +133,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endforeach; ?>
 
     <form method="POST" action="">
+
+        <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
 
         <label>Full Name</label>
         <input type="text" name="full_name"
