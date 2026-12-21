@@ -159,10 +159,10 @@ try {
             (:order_id, :variant_id, :order_type, :saved_product_name, :saved_size, :saved_unit_price, :saved_deposit, :quantity, :line_total)
     ');
     $stockDec = $pdo->prepare('
-        UPDATE product_variants
-        SET stock_quantity = stock_quantity - :qty
-        WHERE variant_id = :variant_id AND stock_quantity >= :qty
-    ');
+    UPDATE product_variants
+    SET stock_quantity = stock_quantity - :qty_deduct
+    WHERE variant_id = :variant_id AND stock_quantity >= :qty_check
+');
     $rentalIns = $pdo->prepare('
         INSERT INTO rental_bookings
             (order_item_id, rental_start_date, rental_end_date, buffer_end_date, booking_status)
@@ -185,9 +185,10 @@ try {
         $orderItemId = (int) $pdo->lastInsertId();
 
         $stockDec->execute([
-            'qty' => $item['quantity'],
-            'variant_id' => $item['variant_id'],
-        ]);
+    'qty_deduct' => $item['quantity'],
+    'qty_check'  => $item['quantity'],
+    'variant_id' => $item['variant_id'],
+         ]);
         if ($stockDec->rowCount() !== 1) {
             throw new RuntimeException('Stock changed during checkout. Please try again.');
         }
@@ -222,10 +223,12 @@ try {
     $clearCart = $pdo->prepare('DELETE FROM cart_items WHERE cart_id = :cart_id');
     $clearCart->execute(['cart_id' => $cartId]);
 
-    $pdo->commit();
-
-    header('Location: /meli/order-confirmation.php?order_id=' . $orderId);
+        echo "<script>
+        alert('Success! Your order {$orderNumber} is confirmed.');
+        window.location.href = '/meli/products.php';
+    </script>";
     exit;
+    
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
