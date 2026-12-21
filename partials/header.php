@@ -22,7 +22,7 @@ require_once __DIR__ . '/../config/auth.php';
         <form action="logout.php" method="POST" style="display:inline;">
             <input type="hidden" name="csrf_token" value= "<?= e(csrfToken()) ?>">
 
-            <button type= "submit">Logout</button>
+            <button type= "submit" class="logout-btn">Logout</button>
         </form>
 
         <?php else: ?>

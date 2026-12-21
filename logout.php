@@ -15,7 +15,7 @@ if(!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
 
 $_SESSION = [];
 
-if(init_get('session.use_cookies')) {
+if(ini_get('session.use_cookies')) {
     $params = session_get_cookie_params();
 
     setcookie(
