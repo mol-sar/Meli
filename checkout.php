@@ -155,8 +155,7 @@ $hasStockIssue = false;
     <?php endif; ?>
 
     <section class="meli-card">
-        <h1>Checkout &amp; Dummy Payment</h1>
-        <p class="meli-muted">Simulated payment for assessment testing — no real charge is processed.</p>
+        <h1>Checkout &amp; Payment</h1>
 
         <h2 style="margin-top:20px;font-size:1.1rem;">Delivery Address</h2>
         <div class="meli-address-box">
@@ -189,7 +188,7 @@ $hasStockIssue = false;
                     class="meli-btn"
                     <?= $hasStockIssue ? 'disabled' : '' ?>
                 >
-                    Confirm Dummy Payment (RM <?= number_format($cart['grand_total'], 2) ?>)
+                    Confirm Payment (RM <?= number_format($cart['grand_total'], 2) ?>)
                 </button>
             </div>
         </form>
