@@ -18,7 +18,7 @@ class UserRepository
             "SELECT *FROM users WHERE email = :email LIMIT 1"
         );
 
-        $stmt->is_executable([
+        $stmt->execute([
             ' :email' => strtolower(trim($email))
         ]);
 
