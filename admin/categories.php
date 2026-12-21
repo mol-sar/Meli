@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 session_start();
 require_once __DIR__ . '/../app/CategoryRepository.php';
-
+// Ensure only admins can access this page
 if (isset($_SESSION['role']) && $_SESSION['role'] !== 'admin') {
     http_response_code(403);
     exit('Access denied. Admin privileges required.');
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Invalid security token. Please refresh and try again.';
     } else {
         $action = $_POST['action'] ?? '';
-
+// Handle category creation, update, or deletio
         if ($action === 'delete') {
             $categoryId = (int) ($_POST['category_id'] ?? 0);
             try {
@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $errors[] = 'Database error while deleting category.';
                 }
             }
+        
         } else {
             $name        = trim((string) ($_POST['category_name'] ?? ''));
             $type        = (string) ($_POST['category_type'] ?? 'hybrid');
@@ -79,6 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $errors[] = 'Selected category could not be found.';
                         }
                     }
+                    
                 } catch (PDOException $e) {
                     if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
                         $errors[] = "A category named \"{$name}\" already exists.";
