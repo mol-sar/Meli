@@ -24,10 +24,6 @@ $states = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if(!verifyCsrfToken($_POST['full_name'] ?? '')) {
-        $errors[] = 'Invalid request. Please refresh the page and try again.';
-    }
-
     $fullName = trim($_POST['full_name'] ?? '');
     $email = strtolower(trim($_POST['email'] ?? ''));
     $contact = trim($_POST['contact_number'] ?? '');
