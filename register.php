@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please enter a valid email address (maximum 100 characters).';
     }
 
-    if (!preg_match('/^(?:01[0-9]{9,10}|\+601[0-9]{8,9})$/', $contact)) {
+    if (!preg_match('/^(?:01[0-9]{10,11}|\+601[0-9]{8,9})$/', $contact)) {
         $errors[] = 'Enter a valid contact number (10-11 digits).';
     }
 
@@ -146,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="tel" name="contact_number"
                value="<?= e($contact) ?>" 
                pattern="(01[0-9]{8,9}|\+601[0-9]{8,9})"
-               placeholder= "0123456789" required>
+               placeholder= "+60123456789" required>
 
         <label>Delivery Address</label>
         <textarea name="delivery_address" 
