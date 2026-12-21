@@ -114,13 +114,35 @@ function e(?string $val): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meli Admin — Category Management</title>
     <link rel="stylesheet" href="../assets/css/meli.css">
+<style>
+    .meli-admin-topbar {
+        background-color: #6D0808;
+        color: #F7F4E8;
+        border-bottom: 3px solid #2D0000;
+        padding: 0.9rem 2rem;
+    }
+    .meli-admin-topbar .meli-brand img {
+    filter: brightness(0) invert(1);
+    opacity: 0.96;
+    height: 44px;
+    width: auto;
+}
+    .meli-admin-topbar .meli-brand,
+    .meli-admin-topbar .meli-brand span,
+    .meli-admin-topbar .meli-header-tag {
+        color: #F7F4E8;
+        opacity: 1;
+    }
+</style>
+    
 </head>
 <body>
-<header class="meli-header">
-    <div class="meli-brand">
-        <h1 style="margin:0; font-size:1.35rem;">Meli Admin — Category Management</h1>
-    </div>
-    <span class="meli-header-tag">Sarawak Attire &amp; Crafts Catalog</span>
+<header class="meli-header meli-admin-topbar">
+    <a class="meli-brand" href="categories.php">
+        <img src="../assets/images/meli-logo.png" alt="Meli">
+        <span>Meli Admin</span>
+    </a>
+    <div class="meli-header-tag">Category Management</div>
 </header>
 
 <main class="meli-container">
