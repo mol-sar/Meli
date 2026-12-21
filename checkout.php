@@ -134,14 +134,14 @@ $hasStockIssue = false;
             background: #fff;
         }
         .meli-radio input {
-            accent-color: #2c1e1c;
+            accent-color: #2D0000;
         }
         .meli-btn {
             width: 100%;
             padding: 12px 18px;
             border-radius: 8px;
             border: none;
-            background: #2c1e1c;
+            background:  #2D0000;
             color: #ffffff;
             font-weight: 700;
             font-size: 1rem;
@@ -171,7 +171,7 @@ $hasStockIssue = false;
         .meli-back {
             display: inline-block;
             margin-top: 14px;
-            color: #2c1e1c;
+            color: #2D0000;
             text-decoration: none;
             font-weight: 600;
         }
