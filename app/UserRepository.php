@@ -45,12 +45,12 @@ class UserRepository
 
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
-            ':name' => $data['full_name'],
+            ':name' => trim($data['full_name']),
             ':email' => strtolower(trim($data['email'])),
-            ':contact' => $data['contact_number'],
-            ':address' => $data['delivery_address'],
-            ':postcode' => $data['postcode'],
-            ':city' => $data['city'],
+            ':contact' => trim($data['contact_number']),
+            ':address' => trim($data['delivery_address']),
+            ':postcode' => trim($data['postcode']),
+            ':city' => trim($data['city']),
             ':state' => $data['state'],
             ':password' => password_hash($data['password'], PASSWORD_BCRYPT)
         ]);
@@ -59,16 +59,16 @@ class UserRepository
     public function updateProfile(int $userId, array $data) : bool 
     {
         $sql = "UPDATE users SET full_name = :name, contact_number = :contact, delivery_address = :address, postcode = :postcode, city = :city, state = :state
-        WHERE user_id = :id";
+        WHERE user_id = :id AND role = 'member'";
 
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            ':name' => $data['full_name'],
-            ':contact' => $data['contact_number'],
-            ':address' => $data['delivery_address'],
-            ':postcode' => $data['postcode'],
-            ':city' => $data['city'],
+            ':name' => trim($data['full_name']),
+            ':contact' => trim($data['contact_number']),
+            ':address' => trim($data['delivery_address']),
+            ':postcode' => trim($data['postcode']),
+            ':city' => trim($data['city']),
             ':state' => $data['state'],
             ':id' => $userId
         ]);

@@ -17,27 +17,38 @@ if(isset($_GET['registered']) && $_GET['registered'] === '1') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = strtolower(trim($_POST['email'] ?? ''));
-    $password = $_POST['password'] ?? '';
 
-    $user = $users->findByEmail($email);
-
-    if ($user && password_verify($password, $user['password'])) {
-        if ((int)$user['account_status'] !== 1) {
-            $error = 'Your account is inactive.';
-        } else {
-            session_regenerate_id(true);
-
-            $_SESSION['user_id'] = $user['user_id'];
-            $_SESSION['full_name'] = $user['full_name'];
-            $_SESSION['email'] = $user['email'];
-            $_SESSION['role'] = $user['role'];
-
-            header('Location: index.php');
-            exit;
-        }
+    if(!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+        $error = 'Invalid request. Please refresh the page and try again.';
     } else {
-        $error = 'Invalid email or password.';
+
+        $email = strtolower(trim($_POST['email'] ?? ''));
+        $password = $_POST['password'] ?? '';
+
+        $user = $users->findByEmail($email);
+
+        if ($user && password_verify($password, $user['password'])) {
+            if ((int)$user['account_status'] !== 1) {
+                $error = 'Your account is inactive.';
+            } else {
+                session_regenerate_id(true);
+
+                $_SESSION['user_id'] = $user['user_id'];
+                $_SESSION['full_name'] = $user['full_name'];
+                $_SESSION['email'] = $user['email'];
+                $_SESSION['role'] = $user['role'];
+
+                if ($user['role'] === 'admin'){
+                    header('Location: admin/index.php');
+                } else {
+                    header('Location: index.php');
+                }
+
+                exit;
+            }
+        } else {
+            $error = 'Invalid email or password.';
+        }
     }
 }
 ?>
@@ -67,6 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST">
+        <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+
         <label>Email</label>
         <input type="email" name="email" required>
 

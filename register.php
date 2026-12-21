@@ -15,11 +15,11 @@ $city = '';
 $state = '';
 
 $states = [
-            'Johor', 'Kedah', 'Kelantan', 'Melaka', 
-            'Negeri Sembilan', 'Pahang', 'Penang', 
-            'Perak', 'Perlis', 'Sabah', 'Sarawak',
-            'Selangor', 'Terengganu', 'Kuala Lumpur',
-            'Putrajaya', 'Labuan'
+            'JOHOR', 'KEDAH', 'KELANTAN', 'MELAKA', 
+            'NEGERI SEMBILAN', 'PAHANG', 'PENANG', 
+            'PERAK', 'PERLIS', 'SABAH', 'SARAWAK',
+            'SELANGOR', 'TERENGGANU', 'KUALA LUMPUR',
+            'PUTRAJAYA', 'LABUAN'
         ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -96,7 +96,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
 
             } catch (PDOException $e) {
+                if($e->getCode() === '23000') {
+                    $errors[] = 'This email is already registered.';
+                } else {
                 $errors[] = 'Registration failed. Please try again.';
+                }
             }
         }
     }
@@ -126,6 +130,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <form method="POST" action="">
 
+        <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+
         <label>Full Name</label>
         <input type="text" name="full_name"
                value="<?= e($fullName) ?>" 
@@ -140,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="tel" name="contact_number"
                value="<?= e($contact) ?>" 
                pattern="(01[0-9]{8,9}|\+601[0-9]{8,9})"
-               placeholder= "0123456789" required>
+               placeholder= "+60123456789" required>
 
         <label>Delivery Address</label>
         <textarea name="delivery_address" 
