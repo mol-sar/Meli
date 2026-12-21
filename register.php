@@ -61,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!in_array($state, $states, true)) {
         $errors[] = 'Please select a state.';
+        
     }
 
     if (strlen($password) < 10 ||
