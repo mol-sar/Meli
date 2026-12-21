@@ -172,9 +172,69 @@ body {
     font-size: 12px;
 }
 
+/* Product Management Toolbar */
+
+.product-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Product Management Action Buttons */
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-add,
+.btn-edit,
+.btn-stock,
+.btn-delete {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.btn-add {
+    background: var(--primary);
+    padding: 11px 18px;
+}
+
+.btn-edit {
+    background: #805537;
+}
+
+.btn-stock {
+    background: #77816c;
+}
+
+.btn-delete {
+    background: var(--primary);
+}
+
+.btn-add:hover,
+.btn-edit:hover,
+.btn-stock:hover,
+.btn-delete:hover {
+    opacity: 0.8;
+}
+
 /* Responsive Design */
 
 @media (max-width: 768px) {
+
     .admin-layout {
         flex-direction: column;
     }
@@ -186,4 +246,5 @@ body {
     .admin-main {
         padding: 16px;
     }
+
 }
