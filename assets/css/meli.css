@@ -308,13 +308,13 @@ th {
     }
 }
 
-.logout-form {
+.meli-nav .logout-form {
     display: inline-flex;
     align-items: center;
     margin: 0;
 }
 
-.logout-btn{
+.meli-nav .logout-btn{
     background: transparent;
     border: none;
     color: inherit;
@@ -326,7 +326,7 @@ th {
     transition: color 0.3s ease;
 }
 
-.logout-btn:hover {
+.meli-nav .logout-btn:hover {
     color: #b8860b;
 }
 
