@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3307
--- Generation Time: Dec 16, 2026 at 03:46 PM
+-- Host: 127.0.0.1
+-- Generation Time: Dec 21, 2026 at 10:54 AM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.0.30
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -96,16 +96,16 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`category_id`, `category_name`, `category_type`, `description`, `category_status`, `created_at`, `updated_at`) VALUES
-(1, 'Iban Ngepan & Attire', 'attire', 'Traditional Iban ceremonial attire including Ngepan Indu, Marik Empang, and silver belts.', 0, '2026-12-09 04:38:12', '2026-12-15 12:20:57'),
-(2, 'Orang Ulu Ta\'a & Lavung', 'attire', 'Beaded Orang Ulu skirts (Ta\'a), velvet vests, and hornbill-feathered headgear.', 0, '2026-12-09 04:38:12', '2026-12-15 12:20:57'),
-(3, 'Bidayuh Traditional Attire', 'attire', 'Bidayuh ceremonial ensembles with striped woven skirts, brass coils, and beadwork.', 0, '2026-12-09 04:38:12', '2026-12-15 12:20:57'),
-(4, 'Sarawak Malay Songket & Keringkam', 'hybrid', 'Handwoven Sarawak Songket and gold-threaded Selendang Keringkam for rental or purchase.', 0, '2026-12-09 04:38:12', '2026-12-15 12:20:57'),
-(5, 'Pua Kumbu & Woven Textiles', 'craft', 'Authentic hand-dyed and backstrap-loomed Iban Pua Kumbu wall hangings and runners.', 0, '2026-12-09 04:38:12', '2026-12-15 12:20:57'),
-(6, 'Beadwork & Rattan Crafts', 'craft', 'Handmade Orang Ulu bead necklaces, Bidayuh tambok baskets, and woven rattan decor.', 0, '2026-12-09 04:38:12', '2026-12-15 12:20:57'),
-(7, 'Traditional Textiles', 'craft', 'Traditional Sarawak textiles and woven fabric products', 1, '2026-12-14 13:17:06', '2026-12-15 12:20:57'),
-(8, 'Traditional Beadwork', 'craft', 'Traditional Sarawak beadwork and accessories', 1, '2026-12-14 13:17:06', '2026-12-15 12:20:57'),
-(9, 'Rattan and Woven Crafts', 'craft', 'Traditional rattan and woven handicrafts', 1, '2026-12-14 13:17:06', '2026-12-15 12:20:57'),
-(10, 'Wood Carvings', 'craft', 'Traditional Borneo wooden carvings and souvenirs', 1, '2026-12-14 13:17:06', '2026-12-15 12:20:57');
+(1, 'Iban Ngepan & Attire', 'attire', 'Traditional Iban ceremonial attire including Ngepan Indu, Marik Empang, and silver belts.', 1, '2026-12-09 04:38:12', '2026-12-09 04:38:12'),
+(2, 'Orang Ulu Ta\'a & Lavung', 'attire', 'Beaded Orang Ulu skirts (Ta\'a), velvet vests, and hornbill-feathered headgear.', 1, '2026-12-09 04:38:12', '2026-12-09 04:38:12'),
+(3, 'Bidayuh Traditional Attire', 'attire', 'Bidayuh ceremonial ensembles with striped woven skirts, brass coils, and beadwork.', 1, '2026-12-09 04:38:12', '2026-12-09 04:38:12'),
+(4, 'Sarawak Malay Songket & Keringkam', 'hybrid', 'Handwoven Sarawak Songket and gold-threaded Selendang Keringkam for rental or purchase.', 1, '2026-12-09 04:38:12', '2026-12-09 04:38:12'),
+(5, 'Pua Kumbu & Woven Textiles', 'craft', 'Authentic hand-dyed and backstrap-loomed Iban Pua Kumbu wall hangings and runners.', 1, '2026-12-09 04:38:12', '2026-12-09 04:38:12'),
+(6, 'Beadwork & Rattan Crafts', 'craft', 'Handmade Orang Ulu bead necklaces, Bidayuh tambok baskets, and woven rattan decor.', 1, '2026-12-09 04:38:12', '2026-12-09 04:38:12'),
+(7, 'Traditional Textiles', 'craft', 'Traditional Sarawak textiles and woven fabric products', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(8, 'Traditional Beadwork', 'craft', 'Traditional Sarawak beadwork and accessories', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(9, 'Rattan and Woven Crafts', 'craft', 'Traditional rattan and woven handicrafts', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(10, 'Wood Carvings', 'craft', 'Traditional Borneo wooden carvings and souvenirs', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06');
 
 -- --------------------------------------------------------
 
@@ -202,7 +202,7 @@ CREATE TABLE `products` (
   `availability_status` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 --
 -- Dumping data for table `products`
@@ -216,26 +216,26 @@ INSERT INTO `products` (`product_id`, `category_id`, `product_name`, `product_ty
 (5, 5, 'Authentic Pua Kumbu Ceremonial Tapestry', 'retail', '100% hand-spun cotton with natural engkudu root dye', 'Traditional Iban ikat textile woven by master weavers in Kapit.', 420.00, NULL, 0.00, 'assets/images/products/pua_kumbu.jpg', 0, '2026-12-09 04:38:12', '2026-12-14 13:17:07'),
 (6, 6, 'Orang Ulu Geometric Beaded Statement Necklace', 'retail', 'Japanese glass seed beads on woven nylon cord', 'Hand-strung Lun Bawang and Kelabit geometric beadwork necklace.', 135.00, NULL, 0.00, 'assets/images/products/bead_necklace.jpg', 0, '2026-12-09 04:38:12', '2026-12-14 13:17:07'),
 (7, 6, 'Handwoven Bidayuh Tambok Basket', 'retail', 'Natural split rattan and bamboo bark', 'Traditional cylindrical Sarawakian carrying basket with intricate geometric plaiting.', 95.00, NULL, 0.00, 'assets/images/products/tambok_basket.jpg', 0, '2026-12-09 04:38:12', '2026-12-14 13:17:07'),
-(8, 9, 'Woven Rattan Storage Box', 'retail', 'Natural rattan', 'A woven storage box for organising household items.', 85.00, NULL, 0.00, 'assets/css/images/products/woven-rattan-storage-box.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(9, 9, 'Rattan Coaster Set', 'both', 'Natural rattan', 'A handmade set of woven rattan coasters.', 30.00, 8.00, 0.00, 'assets/css/images/products/rattan-coaster-set.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(10, 9, 'Bemban Woven Mat', 'rental', 'Natural bemban plant fibres', 'A traditional woven mat made using bemban-inspired weaving techniques.', 90.00, 18.00, 0.00, 'assets/css/images/products/bemban-woven-mat.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(11, 9, 'Traditional Rattan Basket', 'both', 'Natural rattan', 'A traditional woven basket suitable for storage and decoration.', 75.00, 15.00, 0.00, 'assets/css/images/products/traditional-rattan-basket.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(12, 9, 'Penan Woven Handbag', 'both', 'Natural rattan and woven fibres', 'A handmade handbag inspired by traditional Penan weaving.', 110.00, 22.00, 0.00, 'assets/css/images/products/penan-woven-handbag.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(13, 8, 'Marik Empang Beaded Collar', 'retail', 'Glass beads and thread', 'A traditional-inspired decorative beaded collar.', 130.00, NULL, 0.00, 'assets/css/images/products/marik-empang-beaded-collar.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(14, 8, 'Orang Ulu Beaded Handbag', 'retail', 'Beads and woven fabric', 'A decorative handbag featuring Orang Ulu-inspired beadwork.', 160.00, NULL, 0.00, 'assets/css/images/products/orang-ulu-beaded-handbag.png', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(15, 8, 'Sarawak Beaded Earrings', 'retail', 'Glass beads and metal fittings', 'Lightweight earrings featuring traditional Sarawak-inspired beadwork.', 45.00, NULL, 0.00, 'assets/css/images/products/sarawak-beaded-earrings.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(16, 8, 'Traditional Beaded Bracelet', 'retail', 'Glass beads and thread', 'A decorative bracelet featuring traditional colourful bead patterns.', 35.00, NULL, 0.00, 'assets/css/images/products/traditional-beaded-bracelet.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(17, 8, 'Orang Ulu Beaded Necklace', 'retail', 'Glass beads and thread', 'A handmade necklace inspired by traditional Orang Ulu beadwork.', 95.00, NULL, 0.00, 'assets/css/images/products/orang-ulu-beaded-necklace.png', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(18, 7, 'Pua Kumbu Cushion Cover', 'both', 'Woven textile fabric', 'A decorative cushion cover featuring Pua Kumbu-inspired patterns.', 85.00, 15.00, 0.00, 'assets/css/images/products/pua-kumbu-cushion-cover.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(19, 7, 'Keringkam Embroidered Scarf', 'both', 'Fabric with decorative embroidery', 'A traditional-inspired scarf featuring intricate Keringkam-style embroidery.', 150.00, 25.00, 0.00, 'assets/css/images/products/keringkam-embroidered-scarf.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(20, 7, 'Songket Sarawak Shawl', 'both', 'Songket woven fabric', 'A decorative Sarawak songket shawl featuring traditional woven patterns.', 180.00, 28.00, 0.00, 'assets/css/images/products/songket-sarawak-shawl.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(21, 7, 'Pua Kumbu Table Runner', 'both', 'Handwoven traditional textile', 'A traditional-inspired woven table runner for home decoration.', 120.00, 22.00, 0.00, 'assets/css/images/products/pua-kumbu-table-runner.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(22, 7, 'Pua Kumbu Wall Hanging', 'both', 'Handwoven traditional textile', 'A decorative wall hanging inspired by traditional Iban Pua Kumbu weaving.', 250.00, 35.00, 0.00, 'assets/css/images/products/pua-kumbu-wall-hanging.png', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(23, 10, 'Borneo Motif Wooden Keychain', 'retail', 'Carved wood', 'A small wooden keychain featuring traditional Borneo-inspired motifs.', 18.00, NULL, 0.00, 'assets/css/images/products/borneo-motif-wooden-keychain.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(24, 10, 'Traditional Wooden Sape Miniature', 'rental', 'Carved wood', 'A miniature decorative representation of the traditional Sape instrument.', 100.00, 38.00, 0.00, 'assets/css/images/products/traditional-wooden-sape-miniature.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(25, 10, 'Orang Ulu Wooden Wall Panel', 'rental', 'Carved wood', 'A decorative wooden wall panel featuring Orang Ulu-inspired motifs.', 220.00, 50.00, 0.00, 'assets/css/images/products/orang-ulu-wooden-wall-panel.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(26, 10, 'Miniature Terabai Shield', 'retail', 'Carved wood', 'A miniature decorative piece inspired by the traditional Terabai shield.', 95.00, NULL, 0.00, 'assets/css/images/products/miniature-terabai-shield.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35'),
-(27, 10, 'Wooden Hornbill Sculpture', 'rental', 'Carved wood', 'A decorative wooden sculpture inspired by the Borneo hornbill.', 180.00, 45.00, 0.00, 'assets/css/images/products/wooden-hornbill-sculpture.jpg', 1, '2026-12-14 13:17:06', '2026-12-16 12:04:35');
+(8, 9, 'Woven Rattan Storage Box', 'retail', 'Natural rattan', 'A woven storage box for organising household items.', 85.00, NULL, 0.00, 'assets/images/products/woven-rattan-storage-box.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(9, 9, 'Rattan Coaster Set', 'retail', 'Natural rattan', 'A handmade set of woven rattan coasters.', 30.00, NULL, 0.00, 'assets/images/products/rattan-coaster-set.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(10, 9, 'Bemban Woven Mat', 'retail', 'Natural bemban plant fibres', 'A traditional woven mat made using bemban-inspired weaving techniques.', 90.00, NULL, 0.00, 'assets/images/products/bemban-woven-mat.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(11, 9, 'Traditional Rattan Basket', 'retail', 'Natural rattan', 'A traditional woven basket suitable for storage and decoration.', 75.00, NULL, 0.00, 'assets/images/products/traditional-rattan-basket.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(12, 9, 'Penan Woven Handbag', 'retail', 'Natural rattan and woven fibres', 'A handmade handbag inspired by traditional Penan weaving.', 110.00, NULL, 0.00, 'assets/images/products/penan-woven-handbag.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(13, 8, 'Marik Empang Beaded Collar', 'retail', 'Glass beads and thread', 'A traditional-inspired decorative beaded collar.', 130.00, NULL, 0.00, 'assets/images/products/marik-empang-beaded-collar.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(14, 8, 'Orang Ulu Beaded Handbag', 'retail', 'Beads and woven fabric', 'A decorative handbag featuring Orang Ulu-inspired beadwork.', 160.00, NULL, 0.00, 'assets/images/products/orang-ulu-beaded-handbag.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(15, 8, 'Sarawak Beaded Earrings', 'retail', 'Glass beads and metal fittings', 'Lightweight earrings featuring traditional Sarawak-inspired beadwork.', 45.00, NULL, 0.00, 'assets/images/products/sarawak-beaded-earrings.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(16, 8, 'Traditional Beaded Bracelet', 'retail', 'Glass beads and thread', 'A decorative bracelet featuring traditional colourful bead patterns.', 35.00, NULL, 0.00, 'assets/images/products/traditional-beaded-bracelet.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(17, 8, 'Orang Ulu Beaded Necklace', 'retail', 'Glass beads and thread', 'A handmade necklace inspired by traditional Orang Ulu beadwork.', 95.00, NULL, 0.00, 'assets/images/products/orang-ulu-beaded-necklace.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(18, 7, 'Pua Kumbu Cushion Cover', 'retail', 'Woven textile fabric', 'A decorative cushion cover featuring Pua Kumbu-inspired patterns.', 85.00, NULL, 0.00, 'assets/images/products/pua-kumbu-cushion-cover.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(19, 7, 'Keringkam Embroidered Scarf', 'retail', 'Fabric with decorative embroidery', 'A traditional-inspired scarf featuring intricate Keringkam-style embroidery.', 150.00, NULL, 0.00, 'assets/images/products/keringkam-embroidered-scarf.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(20, 7, 'Songket Sarawak Shawl', 'retail', 'Songket woven fabric', 'A decorative Sarawak songket shawl featuring traditional woven patterns.', 180.00, NULL, 0.00, 'assets/images/products/songket-sarawak-shawl.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(21, 7, 'Pua Kumbu Table Runner', 'retail', 'Handwoven traditional textile', 'A traditional-inspired woven table runner for home decoration.', 120.00, NULL, 0.00, 'assets/images/products/pua-kumbu-table-runner.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(22, 7, 'Pua Kumbu Wall Hanging', 'retail', 'Handwoven traditional textile', 'A decorative wall hanging inspired by traditional Iban Pua Kumbu weaving.', 250.00, NULL, 0.00, 'assets/images/products/pua-kumbu-wall-hanging.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(23, 10, 'Borneo Motif Wooden Keychain', 'retail', 'Carved wood', 'A small wooden keychain featuring traditional Borneo-inspired motifs.', 18.00, NULL, 0.00, 'assets/images/products/borneo-motif-wooden-keychain.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(24, 10, 'Traditional Wooden Sape Miniature', 'both', 'Carved wood', 'A miniature decorative representation of the traditional Sape instrument.', 100.00, 38.00, 0.00, 'assets/images/products/traditional-wooden-sape-miniature.jpg', 1, '2026-12-14 13:17:06', '2026-12-21 09:40:58'),
+(25, 10, 'Orang Ulu Wooden Wall Panel', 'retail', 'Carved wood', 'A decorative wooden wall panel featuring Orang Ulu-inspired motifs.', 220.00, NULL, 0.00, 'assets/images/products/orang-ulu-wooden-wall-panel.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(26, 10, 'Miniature Terabai Shield', 'retail', 'Carved wood', 'A miniature decorative piece inspired by the traditional Terabai shield.', 95.00, NULL, 0.00, 'assets/images/products/miniature-terabai-shield.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06'),
+(27, 10, 'Wooden Hornbill Sculpture', 'retail', 'Carved wood', 'A decorative wooden sculpture inspired by the Borneo hornbill.', 180.00, NULL, 0.00, 'assets/images/products/wooden-hornbill-sculpture.jpg', 1, '2026-12-14 13:17:06', '2026-12-14 13:17:06');
 
 -- --------------------------------------------------------
 
@@ -259,11 +259,11 @@ CREATE TABLE `product_variants` (
 
 INSERT INTO `product_variants` (`variant_id`, `product_id`, `item_code`, `size_label`, `stock_quantity`, `stock_category`, `variant_status`) VALUES
 (1, 1, 'NGP-IND-S-RNT', 'S', 2, 'rental', 1),
-(2, 1, 'NGP-IND-M-RNT', 'M', 2, 'rental', 1),
+(2, 1, 'NGP-IND-M-RNT', 'M', 3, 'rental', 1),
 (3, 1, 'NGP-IND-L-RNT', 'L', 2, 'rental', 1),
 (4, 2, 'ULU-TAA-S-RNT', 'S', 2, 'rental', 1),
 (5, 2, 'ULU-TAA-M-RNT', 'M', 2, 'rental', 1),
-(6, 3, 'BDY-JAG-M-RNT', 'M', 2, 'rental', 1),
+(6, 3, 'BDY-JAG-M-RNT', 'M', 3, 'rental', 1),
 (7, 4, 'KRK-GLD-OS-RNT', 'One Size', 2, 'rental', 1),
 (8, 4, 'KRK-GLD-OS-RTL', 'One Size', 4, 'retail', 1),
 (9, 5, 'PUA-KMB-OS-RTL', 'One Size', 5, 'retail', 1),
@@ -271,7 +271,7 @@ INSERT INTO `product_variants` (`variant_id`, `product_id`, `item_code`, `size_l
 (11, 7, 'BDY-TMB-OS-RTL', 'One Size', 8, 'retail', 1),
 (12, 8, 'MELI-RW-005', 'One Size', 8, 'retail', 1),
 (13, 9, 'MELI-RW-004', 'One Size', 15, 'retail', 1),
-(14, 10, 'MELI-RW-003', 'One Size', 6, 'retail', 0),
+(14, 10, 'MELI-RW-003', 'One Size', 6, 'retail', 1),
 (15, 11, 'MELI-RW-002', 'One Size', 8, 'retail', 1),
 (16, 12, 'MELI-RW-001', 'One Size', 7, 'retail', 1),
 (17, 13, 'MELI-BW-005', 'One Size', 6, 'retail', 1),
@@ -285,22 +285,10 @@ INSERT INTO `product_variants` (`variant_id`, `product_id`, `item_code`, `size_l
 (25, 21, 'MELI-TX-002', 'One Size', 8, 'retail', 1),
 (26, 22, 'MELI-TX-001', 'One Size', 5, 'retail', 1),
 (27, 23, 'MELI-WC-005', 'One Size', 20, 'retail', 1),
-(28, 24, 'MELI-WC-004', 'One Size', 6, 'retail', 0),
-(29, 25, 'MELI-WC-003', 'One Size', 4, 'retail', 0),
+(28, 24, 'MELI-WC-004', 'One Size', 6, 'retail', 1),
+(29, 25, 'MELI-WC-003', 'One Size', 4, 'retail', 1),
 (30, 26, 'MELI-WC-002', 'One Size', 7, 'retail', 1),
-(31, 27, 'MELI-WC-001', 'One Size', 5, 'retail', 0),
-(32, 9, 'MELI-RW-004-RNT', 'One Size', 2, 'rental', 1),
-(33, 10, 'MELI-RW-003-RNT', 'One Size', 2, 'rental', 1),
-(34, 11, 'MELI-RW-002-RNT', 'One Size', 2, 'rental', 1),
-(35, 12, 'MELI-RW-001-RNT', 'One Size', 2, 'rental', 1),
-(36, 18, 'MELI-TX-005-RNT', 'One Size', 2, 'rental', 1),
-(37, 19, 'MELI-TX-004-RNT', 'One Size', 2, 'rental', 1),
-(38, 20, 'MELI-TX-003-RNT', 'One Size', 2, 'rental', 1),
-(39, 21, 'MELI-TX-002-RNT', 'One Size', 2, 'rental', 1),
-(40, 22, 'MELI-TX-001-RNT', 'One Size', 2, 'rental', 1),
-(41, 24, 'MELI-WC-004-RNT', 'One Size', 2, 'rental', 1),
-(42, 25, 'MELI-WC-003-RNT', 'One Size', 2, 'rental', 1),
-(43, 27, 'MELI-WC-001-RNT', 'One Size', 2, 'rental', 1);
+(31, 27, 'MELI-WC-001', 'One Size', 5, 'retail', 1);
 
 -- --------------------------------------------------------
 
@@ -492,13 +480,13 @@ ALTER TABLE `payments`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `product_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `product_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `product_variants`
 --
 ALTER TABLE `product_variants`
-  MODIFY `variant_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
+  MODIFY `variant_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT for table `rental_bookings`
