@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-session_start();
-
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../config/auth.php';
 
-if (($_SESSION['role'] ?? '') !== 'admin') {
-    http_response_code(403);
-    exit('Access denied. Admin privileges required.');
+if (!isLoggedIn()) {
+    header('Location: ../login.php');
+    exit;
 }
 
+requireAdmin();
 $db = getDbConnection();
 
 $sql = "
@@ -41,14 +41,6 @@ $sql = "
 
 $products = $db->query($sql)->fetchAll();
 
-function e($value): string
-{
-    return htmlspecialchars(
-        (string) $value,
-        ENT_QUOTES,
-        'UTF-8'
-    );
-}
 ?>
 
 <!DOCTYPE html>
@@ -106,7 +98,7 @@ function e($value): string
                         <tr>
 
                             <td>
-                                <?= e($product['product_id']) ?>
+                                <?= e((string) $product['product_id']) ?>
                             </td>
 
                             <td>
@@ -114,7 +106,7 @@ function e($value): string
                             </td>
 
                             <td>
-                                <?= e($product['category_name']) ?>
+                                <?= e((string) ($product['category_name'] ?? 'Uncategorized')) ?>
                             </td>
 
                             <td>
@@ -134,11 +126,11 @@ function e($value): string
                             </td>
 
                             <td>
-                                <?= e($product['retail_stock']) ?>
+                                <?= e((string) $product['retail_stock']) ?>
                             </td>
 
                             <td>
-                                <?= e($product['rental_stock']) ?>
+                                <?= e((string) $product['rental_stock']) ?>
                             </td>
 
                             <td>
