@@ -41,7 +41,7 @@ class UserRepository
     public function regsiter(array $data) : bool 
     {
         $sql = "INSERT INTO users (full_name, email, contact_number, delivery_address, postcode, city, state, password, role, account_status)
-        VALUES (:name, :email, :contact, :address, :postcode, :city, :state, :password, 'member','active')";
+        VALUES (:name, :email, :contact, :address, :postcode, :city, :state, :password, 'member',1)";
 
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
