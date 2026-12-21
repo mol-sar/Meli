@@ -20,7 +20,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <style>
-       
+        /* Dashboard-only styles, prefixed with dash- so they never clash with admin.css */
         .dash-filters {
             display: flex;
             flex-wrap: wrap;
@@ -142,7 +142,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
             </form>
         </div>
 
-    
+        <!-- Summary cards -->
         <div class="dash-stats">
             <div class="admin-card">
                 <div class="dash-stat-label">Total sales</div>
@@ -224,7 +224,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
         maximumFractionDigits: 2
     });
 
-    // Create or replace a chart on the page
+    // Create or replace a chart
     function drawChart(key, canvasId, config) {
         if (charts[key]) {
             charts[key].destroy();
@@ -272,7 +272,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
             ];
             cells.forEach((value, i) => {
                 const td = document.createElement('td');
-                td.textContent = value;   // textContent = no HTML injection
+                td.textContent = value;   
                 if (i === 5) td.className = 'dash-low';
                 tr.appendChild(td);
             });
@@ -355,6 +355,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
         renderLowStock(data.lowStock, data.lowStockLimit);
     }
 
+    
     async function loadDashboard() {
         const params = new URLSearchParams(new FormData(form));
         dashboard.classList.add('dash-loading');
