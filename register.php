@@ -15,11 +15,11 @@ $city = '';
 $state = '';
 
 $states = [
-            'Johor', 'Kedah', 'Kelantan', 'Melaka', 
-            'Negeri Sembilan', 'Pahang', 'Penang', 
-            'Perak', 'Perlis', 'Sabah', 'Sarawak',
-            'Selangor', 'Terengganu', 'Kuala Lumpur',
-            'Putrajaya', 'Labuan'
+            'JOHOR', 'KEDAH', 'KELANTAN', 'MELAKA', 
+            'NEGERI SEMBILAN', 'PAHANG', 'PENANG', 
+            'PERAK', 'PERLIS', 'SABAH', 'SARAWAK',
+            'SELANGOR', 'TERENGGANU', 'KUALA LUMPUR',
+            'PUTRAJAYA', 'LABUAN'
         ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
