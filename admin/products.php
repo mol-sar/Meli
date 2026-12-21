@@ -53,7 +53,7 @@ $products = $db->query($sql)->fetchAll();
     <title>Product Management | Meli Admin</title>
 
     <link rel="stylesheet"
-          href="../assets/css/admin.css">
+      href="../assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
 </head>
 
 <body>
@@ -71,7 +71,13 @@ $products = $db->query($sql)->fetchAll();
 
         <div class="admin-card">
 
-            <h2>All Products (<?= count($products) ?>)</h2>
+            <div class="product-toolbar">
+    <h2>All Products (<?= count($products) ?>)</h2>
+
+    <a href="product-add.php" class="btn-add">
+        + Add Product
+    </a>
+</div>
 
             <div style="overflow-x: auto;">
 
@@ -88,6 +94,7 @@ $products = $db->query($sql)->fetchAll();
                             <th>Retail Stock</th>
                             <th>Rental Stock</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -149,13 +156,36 @@ $products = $db->query($sql)->fetchAll();
                                 <?php endif; ?>
                             </td>
 
+                            <td>
+                                <div class="product-actions">
+
+                                    <a class="btn-edit"
+                                       href="product-edit.php?id=<?= (int) $product['product_id'] ?>">
+                                        Edit
+                                    </a>
+
+                                    <a class="btn-stock"
+                                       href="product-stock.php?id=<?= (int) $product['product_id'] ?>">
+                                        Stock
+                                    </a>
+
+                                    <?php if ($product['availability_status'] == 1): ?>
+                                        <a class="btn-delete"
+                                           href="product-delete.php?id=<?= (int) $product['product_id'] ?>">
+                                            Delete
+                                        </a>
+                                    <?php endif; ?>
+
+                                </div>
+                            </td>
+
                         </tr>
 
                     <?php endforeach; ?>
 
                     <?php if (empty($products)): ?>
                         <tr>
-                            <td colspan="9">
+                            <td colspan="10">
                                 No products found.
                             </td>
                         </tr>
