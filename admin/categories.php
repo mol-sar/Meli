@@ -114,13 +114,19 @@ function e(?string $val): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meli Admin — Category Management</title>
     <link rel="stylesheet" href="../assets/css/meli.css">
-    <style>
+<style>
     .meli-admin-topbar {
         background-color: #6D0808;
         color: #F7F4E8;
         border-bottom: 3px solid #2D0000;
         padding: 0.9rem 2rem;
     }
+    .meli-admin-topbar .meli-brand img {
+    filter: brightness(0) invert(1);
+    opacity: 0.96;
+    height: 44px;
+    width: auto;
+}
     .meli-admin-topbar .meli-brand,
     .meli-admin-topbar .meli-brand span,
     .meli-admin-topbar .meli-header-tag {
@@ -128,6 +134,7 @@ function e(?string $val): string
         opacity: 1;
     }
 </style>
+    
 </head>
 <body>
 <header class="meli-header meli-admin-topbar">
