@@ -6,6 +6,15 @@ require_once __DIR__ . '/app/UserRepository.php';
 
 $users = new UserRepository();
 $error = '';
+$message = '';
+
+if(isset($_GET['logout']) && $_GET['logout'] === 'success') {
+    $message = 'You have successfully logged out.';
+}
+
+if(isset($_GET['registered']) && $_GET['registered'] === '1') {
+    $message = 'Your account has been registered successfully. Please login.';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = strtolower(trim($_POST['email'] ?? ''));
@@ -44,6 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="auth-container">
     <h2>Login to Meli</h2>
+
+    <?php if ($message): ?>
+        <p style = "color: green;">
+            <?= e($message) ?>
+        </p>
+    <?php endif; ?>
 
     <?php if ($error): ?>
         <p style="color:red;">
