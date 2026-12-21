@@ -212,7 +212,7 @@ requireAdmin();
 
 <script>
 (function () {
-    const API_URL = 'api/dashboard-data.php';
+    const API_URL = 'dashboard-data.php';
     const form = document.getElementById('filterForm');
     const dashboard = document.getElementById('dashboard');
     const errorBox = document.getElementById('dashError');
