@@ -68,7 +68,7 @@ $hasStockIssue = false;
         .meli-alert-err {
             grid-column: 1 / -1;
             background: #fff1f4;
-            border: 1px solid #b0578d;
+            border: 1px solid #2D0000;
             color: #7a1c4b;
             padding: 12px 16px;
             border-radius: 8px;
@@ -98,14 +98,14 @@ $hasStockIssue = false;
             background: #fff;
         }
         .meli-radio input {
-            accent-color: #b0578d;
+            accent-color: #2D0000;
         }
         .meli-btn {
             width: 100%;
             padding: 12px 18px;
             border-radius: 8px;
             border: none;
-            background: #b0578d;
+            background:  #2D0000;
             color: #ffffff;
             font-weight: 700;
             font-size: 1rem;
@@ -135,7 +135,7 @@ $hasStockIssue = false;
         .meli-back {
             display: inline-block;
             margin-top: 14px;
-            color: #b0578d;
+            color: #2D0000;
             text-decoration: none;
             font-weight: 600;
         }

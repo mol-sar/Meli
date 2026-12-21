@@ -4,12 +4,12 @@ declare(strict_types=1);
 session_start();
 require_once __DIR__ . '/../app/CategoryRepository.php';
 
-if (isset($_SESSION['role']) && $_SESSION['role'] !== 'admin') {
+if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     http_response_code(403);
     exit('Access denied. Admin privileges required.');
 }
 
-$currentAdminId = (int) ($_SESSION['user_id'] ?? 1);
+$currentAdminId = (int) $_SESSION['user_id'];
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));

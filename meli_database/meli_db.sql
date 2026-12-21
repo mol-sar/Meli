@@ -340,8 +340,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `full_name`, `email`, `contact_number`, `delivery_address`, `postcode`, `city`, `state`, `password`, `role`, `account_status`, `created_at`) VALUES
-(1, 'Meli Store Admin', 'admin@meli.my', '082-550101', 'Lot 14, Jalan Main Bazaar', '93000', 'Kuching', 'Sarawak', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 1, '2026-12-09 04:38:12'),
-(2, 'Dayang Nurul Aina', 'member@meli.my', '013-8124490', 'No. 28, Lorong Desa Ilmu 4', '94300', 'Kota Samarahan', 'Sarawak', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'member', 1, '2026-12-09 04:38:12');
+(1, 'Meli Store Admin', 'admin@meli.my', '082-550101', 'Lot 14, Jalan Main Bazaar', '93000', 'Kuching', 'Sarawak', '$2y$12$6l7H2DpYPH07IFKjvZwoC.RV0TqSU9KHjJn8JtZu2998PHeROIrfq', 'admin', 1, '2026-12-09 04:38:12'),
+(2, 'Dayang Nurul Aina', 'member@meli.my', '013-8124490', 'No. 28, Lorong Desa Ilmu 4', '94300', 'Kota Samarahan', 'Sarawak', '$2y$12$lhL.B/FclI.cSunT1QjOeezbUN0XXARWZ6Yn2T7KIyGUqi6B7Wzaa', 'member', 1, '2026-12-09 04:38:12');
 
 --
 -- Indexes for dumped tables
