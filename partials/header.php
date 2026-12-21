@@ -19,10 +19,10 @@ require_once __DIR__ . '/../config/auth.php';
             <a href="profile.php">My Profile</a>
             <?php endif; ?>
 
-        <form action="logout.php" method="POST" style="display:inline;">
+        <form action="logout.php" method="POST" class="logout-form">
             <input type="hidden" name="csrf_token" value= "<?= e(csrfToken()) ?>">
 
-            <button type= "submit" class="logout-btn">Logout</button>
+            <button type="submit" class="logout-btn"> Logout </button>
         </form>
 
         <?php else: ?>
