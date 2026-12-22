@@ -8,7 +8,6 @@ if (!isLoggedIn()) {
     header('Location: login.php');
     exit;
 }
-
 if (($_SESSION['role'] ?? '') !== 'member') {
     header('Location: admin/index.php');
     exit;

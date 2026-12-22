@@ -70,6 +70,7 @@ $items = $repo->getItems($orderId);
         <div class="no-print">
             <button type="button" class="btn" onclick="window.print()">Print receipt</button>
             <a class="btn btn-secondary" href="orders.php">Back to my orders</a>
+            <a href="/meli/index.php" class="btn btn-secondary">Back to Homepage</a>
         </div>
     </section>
 </main>
