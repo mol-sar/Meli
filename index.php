@@ -182,6 +182,6 @@ $featuredProducts = $productRepository->getCatalogue(
         <p>Discover Sarawak's heritage.</p>
         <p>&copy; <?php echo date('Y'); ?> Meli. All rights reserved.</p>
     </footer>
-<script src="assets\css/js/meli.js"></script>
+<script src="assets/css/js/meli.js"></script>
 </body>
 </html>
