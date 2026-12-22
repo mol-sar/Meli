@@ -396,7 +396,7 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
                             </td>
                             <td><strong>RM <?= number_format((float) $item['line_total'], 2) ?></strong></td>
                             <td>
-                                <form method="POST" action="/meli/cart_action.php">
+                                <form method="POST" action="cart_action.php">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                                     <input type="hidden" name="action" value="remove">
                                     <input type="hidden" name="cart_item_id" value="<?= (int) $item['cart_item_id'] ?>">

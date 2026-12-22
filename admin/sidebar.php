@@ -35,6 +35,8 @@ $menuItems = [
 
         <?php endforeach; ?>
 
+        <a href="../profile.php" class="<?= $currentPage === 'profile.php' ? 'active' : '' ?>"> </a>
+
     </nav>
 
     <div class="sidebar-footer">

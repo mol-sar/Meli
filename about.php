@@ -160,47 +160,120 @@ require_once __DIR__ . '/config/auth.php';
         }
     </style>
 </head>
+
 <body>
-<?php if (file_exists(__DIR__ . '/partials/header.php')) { include __DIR__ . '/partials/header.php'; } ?>
 
-<main class="meli-about-wrap">
-    <p class="meli-about-eyebrow">Sarawak Heritage Platform</p>
-    <h1 class="meli-about-title">About Meli</h1>
-    <p class="meli-about-lead">
-        Inspired by the Malay word <em>beli</em>, Meli is a dedicated single-seller platform
-        bringing authentic Sarawakian traditional and handcrafted keepsakes closer to
-        everyday celebrations, making it simple to rent ceremonial sets or purchase heritage
-        crafts in one place.
-    </p>
+    <?php include __DIR__ . '/partials/header.php'; ?>
 
-    <div class="meli-about-grid">
-        <section class="meli-about-card">
-            <h2>What We Offer</h2>
-            <ul>
-                <li><strong>Traditional Rentals:</strong> Ceremonial sets such as Sape with flexible rental dates and transparent daily pricing.</li>
-                <li><strong>Handcrafted Retail Goods:</strong> Curated Sarawak crafts including rattan weaving, woven mats, beadwork, and traditional keepsakes.</li>
-                <li><strong>Secure Transactions:</strong> All orders are processed through a secure checkout with clear shipping and return policies.</li>
+    <main class="about-page">
+
+        <section class="about-intro">
+
+            <p class="section-label">
+                SARAWAK HERITAGE PLATFORM
+            </p>
+
+            <h1>About Meli</h1>
+
+            <p>
+                Inspired by the Malay word <i>beli</i>, Meli is a
+                dedicated single-seller platform bringing authentic
+                Sarawakian traditional attire and handcrafted
+                keepsakes closer to everyday celebrations, making
+                it simple to rent ceremonial sets or purchase
+                heritage crafts in one place.
+            </p>
+
         </section>
 
-        <section class="meli-about-card">
-            <h2>Our Care &amp; Policies</h2>
-            <ul>
-                <li><strong>2–3 Day Turnaround Buffer:</strong> Every rental booking automatically includes a maintenance window for cleaning and inspection between customers.</li>
-                <li><strong>Security Deposit:</strong> Refundable deposits apply to rental items to help preserve delicate textiles and beadwork.</li>
-                <li><strong>7-Day Exchange Terms:</strong> Retail crafts are packed carefully for Sarawak courier delivery with straightforward exchange support.</li>
-            </ul>
+        <section class="about-grid">
+
+            <div class="about-card">
+
+                <h2>What We Offer</h2>
+
+                <ul>
+                    <li>
+                        <strong>Traditional Rentals:</strong>
+                        Ceremonial sets such as Sape with flexible
+                        rental dates and transparent daily pricing.
+                    </li>
+
+                    <li>
+                        <strong>Handcrafted Retail Goods:</strong>
+                        Curated Sarawak crafts including rattan
+                        weaving, woven mats, beadwork, and
+                        traditional keepsakes.
+                    </li>
+
+                    <li>
+                        <strong>Secure Transactions:</strong>
+                        All orders are processed through a secure
+                        checkout with clear shipping and return policies.
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="about-card">
+
+                <h2>Our Care &amp; Policies</h2>
+
+                <ul>
+                    <li>
+                        <strong>2–3 Day Turnaround Buffer:</strong>
+                        Every rental booking automatically includes
+                        a maintenance window for cleaning and
+                        inspection between customers.
+                    </li>
+
+                    <li>
+                        <strong>Security Deposit:</strong>
+                        Refundable deposits apply to rental items
+                        to help preserve delicate textiles and beadwork.
+                    </li>
+
+                    <li>
+                        <strong>7-Day Exchange Terms:</strong>
+                        Retail crafts are packed carefully for
+                        Sarawak courier delivery with straightforward
+                        exchange support.
+                    </li>
+                </ul>
+
+            </div>
+
         </section>
-    </div>
 
-    <section class="meli-about-cta">
-        <div>
-            <h2>Explore the Collection</h2>
-            <p>Browse available attire sets for rental and authentic Sarawak crafts ready to ship.</p>
-        </div>
-        <a href="products.php" class="meli-btn">Browse Catalogue</a>
-    </section>
-</main>
+        <section class="about-cta">
 
-<?php if (file_exists(__DIR__ . '/partials/footer.php')) { include __DIR__ . '/partials/footer.php'; } ?>
+            <div>
+                <h2>Explore the Collection</h2>
+
+                <p>
+                    Browse available attire sets for rental and
+                    authentic Sarawak crafts ready to ship.
+                </p>
+            </div>
+
+            <a href="products.php" class="btn">
+                Browse Catalogue
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="meli-footer">
+        <h2>meli.</h2>
+
+        <p>Discover Sarawak's heritage.</p>
+
+        <p>
+            &copy; <?= date('Y') ?> Meli.
+            All rights reserved.
+        </p>
+    </footer>
+
 </body>
 </html>
