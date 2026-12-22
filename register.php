@@ -1,4 +1,6 @@
 <?php
+// File: login.php
+// Author: Sharifah Nur Farahin Binti Wan Bujang (106292)
 require_once __DIR__ . '/config/auth.php';
 require_once __DIR__ . '/app/UserRepository.php';
 

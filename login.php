@@ -1,4 +1,6 @@
 <?php
+// File: login.php
+// Author: Sharifah Nur Farahin Binti Wan Bujang (106292)
 declare(strict_types=1);
 
 require_once __DIR__ . '/config/auth.php';
