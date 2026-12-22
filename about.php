@@ -168,7 +168,7 @@ require_once __DIR__ . '/config/auth.php';
     <h1 class="meli-about-title">About Meli</h1>
     <p class="meli-about-lead">
         Inspired by the Malay word <em>beli</em>, Meli is a dedicated single-seller platform
-        bringing authentic Sarawakian traditional attire and handcrafted keepsakes closer to
+        bringing authentic Sarawakian traditional and handcrafted keepsakes closer to
         everyday celebrations, making it simple to rent ceremonial sets or purchase heritage
         crafts in one place.
     </p>
@@ -177,10 +177,9 @@ require_once __DIR__ . '/config/auth.php';
         <section class="meli-about-card">
             <h2>What We Offer</h2>
             <ul>
-                <li><strong>Traditional Attire Rentals:</strong> Ceremonial sets such as Ngepan Iban with flexible rental dates and transparent daily pricing.</li>
+                <li><strong>Traditional Rentals:</strong> Ceremonial sets such as Sape with flexible rental dates and transparent daily pricing.</li>
                 <li><strong>Handcrafted Retail Goods:</strong> Curated Sarawak crafts including rattan weaving, woven mats, beadwork, and traditional keepsakes.</li>
-                <li><strong>Dual Checkout Workflow:</strong> Add both rental and buy items into a single cart with segregated stock tracking.</li>
-            </ul>
+                <li><strong>Secure Transactions:</strong> All orders are processed through a secure checkout with clear shipping and return policies.</li>
         </section>
 
         <section class="meli-about-card">

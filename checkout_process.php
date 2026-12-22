@@ -32,7 +32,7 @@ try {
 
     // Fetch user shipping details from DB
     $userStmt = $pdo->prepare('
-        SELECT full_name, delivery_address, postcode, city, state, account_status
+        SELECT full_name, email, delivery_address, postcode, city, state, account_status
         FROM users
         WHERE user_id = :user_id
         LIMIT 1
@@ -228,21 +228,19 @@ try {
         $pdo->commit();
     }
 
-    // Send order confirmation email (and log to storage/mail.log)
-    $userEmail = $_SESSION['email'] ?? 'customer@meli.local';
-    $userName  = $_SESSION['full_name'] ?? $_SESSION['name'] ?? 'Customer';
+    $userEmail = (string) ($user['email'] ?? $_SESSION['email'] ?? 'customer@meli.local');
+    $userName  = (string) ($user['full_name'] ?? $_SESSION['full_name'] ?? 'Customer');
+
     sendOrderConfirmationEmail(
         $userEmail,
         $userName,
         $orderNumber,
         (float) $amountPaid,
-        $cartItems ?? []
+        $preparedItems
     );
 
-    echo "<script>
-        alert('Success! Your order {$orderNumber} is confirmed.');
-        window.location.href = '/meli/order_details.php?id={$orderId}';
-    </script>";
+    $_SESSION['checkout_success'] = "Success! Your order {$orderNumber} is confirmed.";
+    header('Location: order_details.php?id=' . $orderId);
     exit;
     
 } catch (Throwable $e) {

@@ -20,7 +20,7 @@ $featuredProducts = $productRepository->getCatalogue(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meli | Discover Sarawak's Heritage</title>
 
-    <link rel="stylesheet" href="assets/css/meli.css">
+    <link rel="stylesheet" href="assets/css/meli.css?v=2">
 </head>
 
 <body>
@@ -182,6 +182,6 @@ $featuredProducts = $productRepository->getCatalogue(
         <p>Discover Sarawak's heritage.</p>
         <p>&copy; <?php echo date('Y'); ?> Meli. All rights reserved.</p>
     </footer>
-<script src="assets\css/js/meli.js"></script>
+<script src="assets/js/meli.js"></script>
 </body>
 </html>

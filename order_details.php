@@ -30,7 +30,7 @@ $items = $repo->getItems($orderId);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Receipt <?= e($order['order_number']) ?> | Meli</title>
-    <link rel="stylesheet" href="/meli/assets/css/meli.css">
+    <link rel="stylesheet" href="assets/css/meli.css">
     <style>@media print { .no-print { display: none; } }</style>
 </head>
 <body>
@@ -70,7 +70,7 @@ $items = $repo->getItems($orderId);
         <div class="no-print">
             <button type="button" class="btn" onclick="window.print()">Print receipt</button>
             <a class="btn btn-secondary" href="orders.php">Back to my orders</a>
-            <a href="/meli/index.php" class="btn btn-secondary">Back to Homepage</a>
+            <a href="index.php" class="btn btn-secondary">Back to Homepage</a>
         </div>
     </section>
 </main>
