@@ -20,7 +20,7 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart | Meli</title>
-    <link rel="stylesheet" href="/meli/assets/css/meli.css">
+    <link rel="stylesheet" href="assets/css/meli.css">
     <style>
         body {
             background-color: #f6f1e7;
@@ -298,7 +298,7 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
     <?php if (empty($cart['items'])): ?>
         <section class="meli-empty-state">
             <p>Your cart is currently empty.</p>
-            <a href="/meli/products.php" class="meli-btn">Browse Sarawak Crafts</a>
+            <a href="products.php" class="meli-btn">Browse Sarawak Crafts</a>
         </section>
     <?php else: ?>
         <div class="meli-cart-layout">
@@ -321,10 +321,10 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
                             <td>
                                 <div class="meli-item-info">
                                     <img
-                                        src="/meli/<?= htmlspecialchars(ltrim((string) ($item['image_path'] ?? 'assets/images/meli-logo.png'), '/')) ?>"
+                                        src="<?= htmlspecialchars(ltrim((string) ($item['image_path'] ?? 'assets/images/meli-logo.png'), '/')) ?>"
                                         alt="<?= htmlspecialchars($item['product_name']) ?>"
                                         class="meli-thumb"
-                                        onerror="this.onerror=null;this.src='/meli/assets/images/meli-logo.png';"
+                                        onerror="this.onerror=null;this.src='assets/images/meli-logo.png';"
                                     >
                                     <div>
                                         <span class="meli-item-name"><?= htmlspecialchars($item['product_name']) ?></span>
@@ -347,7 +347,7 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
                                 <?= $item['order_type'] === 'rental' ? '<span class="meli-meta">/ day</span>' : '' ?>
                             </td>
                             <td>
-                                <form method="POST" action="/meli/cart_action.php" class="meli-qty-form">
+                                <form method="POST" action="cart_action.php" class="meli-qty-form">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                                     <input type="hidden" name="action" value="update">
                                     <input type="hidden" name="cart_item_id" value="<?= (int) $item['cart_item_id'] ?>">
@@ -365,7 +365,7 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
                             </td>
                             <td><strong>RM <?= number_format((float) $item['line_total'], 2) ?></strong></td>
                             <td>
-                                <form method="POST" action="/meli/cart_action.php">
+                                <form method="POST" action="cart_action.php">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                                     <input type="hidden" name="action" value="remove">
                                     <input type="hidden" name="cart_item_id" value="<?= (int) $item['cart_item_id'] ?>">
@@ -393,8 +393,8 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
                     <span>RM <?= number_format($cart['grand_total'], 2) ?></span>
                 </div>
                 <div class="meli-summary-actions">
-                    <a href="/meli/checkout.php" class="meli-btn">Proceed to Checkout</a>
-                    <a href="/meli/products.php" class="meli-btn meli-btn-ghost">Continue Shopping</a>
+                    <a href="checkout.php" class="meli-btn">Proceed to Checkout</a>
+                    <a href="products.php" class="meli-btn meli-btn-ghost">Continue Shopping</a>
                 </div>
             </aside>
         </div>
