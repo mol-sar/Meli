@@ -1,8 +1,8 @@
-
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . '/app/CartService.php';
 
-declare(strict_types=1);
 meli_start_session();
 
 if (
