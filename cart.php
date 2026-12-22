@@ -20,11 +20,42 @@ unset($_SESSION['cart_flash'], $_SESSION['cart_error']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart | Meli</title>
-    <link rel="stylesheet" href="assets/css/meli.css">
+    <link rel="stylesheet" href="assets/css/meli.css?v=2">
     <style>
         body {
             background-color: #f6f1e7;
             color: #2c1e1c;
+        }
+        .meli-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 24px;
+            background-color: #f6f1e7;
+            border-bottom: 1px solid #e2d8c8;
+        }
+
+        .meli-brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .meli-brand img {
+            height: 42px !important;
+            width: auto !important;
+            max-width: 180px !important;
+            object-fit: contain;
+            display: block;
+        }
+
+        .meli-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
         }
 
         .meli-cart-wrap {

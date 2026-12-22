@@ -18,10 +18,7 @@ if (
 $userId = meli_current_user_id();
 
 if ($userId === null) {
-    header(
-        'Location: login.php?redirect=' .
-        urlencode('checkout.php')
-    );
+    header('Location: login.php?redirect=' . urlencode('checkout.php'));
     exit;
 }
 
@@ -35,10 +32,7 @@ $allowedMethods = [
 $paymentMethod = $_POST['payment_method'] ?? '';
 
 if (!in_array($paymentMethod, $allowedMethods, true)) {
-
-    $_SESSION['checkout_error'] =
-        'Please select a valid payment method.';
-
+    $_SESSION['checkout_error'] = 'Please select a valid payment method.';
     header('Location: checkout.php');
     exit;
 }
@@ -58,13 +52,7 @@ try {
     // Fetch user shipping details from database
 
     $userStmt = $pdo->prepare('
-        SELECT
-            full_name,
-            delivery_address,
-            postcode,
-            city,
-            state,
-            account_status
+        SELECT full_name, email, delivery_address, postcode, city, state, account_status
         FROM users
         WHERE user_id = :user_id
         LIMIT 1
@@ -452,14 +440,21 @@ try {
         WHERE cart_id = :cart_id
     ');
 
-    $clearCart->execute([
-        'cart_id' => $cartId
-    ]);
+    $userEmail = (string) ($user['email'] ?? $_SESSION['email'] ?? 'customer@meli.local');
+    $userName  = (string) ($user['full_name'] ?? $_SESSION['full_name'] ?? 'Customer');
 
-    // Commit completed checkout
+    sendOrderConfirmationEmail(
+        $userEmail,
+        $userName,
+        $orderNumber,
+        (float) $amountPaid,
+        $preparedItems
+    );
 
-    $pdo->commit();
-
+    $_SESSION['checkout_success'] = "Success! Your order {$orderNumber} is confirmed.";
+    header('Location: order_details.php?id=' . $orderId);
+    exit;
+    
 } catch (Throwable $e) {
 
     // Rollback if checkout fails
@@ -467,21 +462,8 @@ try {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
-
-    error_log(
-        'Checkout failed: ' . $e->getMessage()
-    );
-
-    $_SESSION['checkout_error'] =
-        ($e instanceof RuntimeException &&
-         !($e instanceof PDOException))
-            ? $e->getMessage()
-            : 'Unable to complete checkout. Please try again.';
-
-    // FIX: Relative path for localhost and hosting
-
-    header('Location: checkout.php', true, 303);
-
+    $_SESSION['checkout_error'] = $e->getMessage();
+    header('Location: checkout.php');
     exit;
 }
 

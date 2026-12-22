@@ -28,6 +28,14 @@ $orders = (new OrderRepository())->getForUser(
 
 <!DOCTYPE html>
 <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My orders | Meli</title>
+    <link rel="stylesheet" href="/assets/css/meli.css">
+</head>
+<body>
+<header class="meli-header"><h1>My orders</h1></header>
 
 <head>
 

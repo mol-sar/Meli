@@ -53,6 +53,15 @@ unset($_SESSION['checkout_success']);
 
 <!DOCTYPE html>
 <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt <?= e($order['order_number']) ?> | Meli</title>
+    <link rel="stylesheet" href="assets/css/meli.css">
+    <style>@media print { .no-print { display: none; } }</style>
+</head>
+<body>
+<header class="meli-header"><h1>Receipt <?= e($order['order_number']) ?></h1></header>
 
 <head>
 
@@ -236,6 +245,11 @@ unset($_SESSION['checkout_success']);
         </p>
 
         <div class="no-print">
+<<<<<<< HEAD
+            <button type="button" class="btn" onclick="window.print()">Print receipt</button>
+            <a class="btn btn-secondary" href="orders.php">Back to my orders</a>
+            <a href="index.php" class="btn btn-secondary">Back to Homepage</a>
+=======
 
             <button type="button"
                     class="btn"
@@ -259,6 +273,7 @@ unset($_SESSION['checkout_success']);
 
             </a>
 
+>>>>>>> 5879853cdda31a813f3f26ac7c91e6816159aa53
         </div>
 
     </section>

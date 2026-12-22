@@ -1,105 +1,164 @@
+<?php
+/**
+ * Implemented by Melkha 102678
+ */
+declare(strict_types=1);
 
+require_once __DIR__ . '/config/auth.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>About Us | Meli</title>
-
-    <link rel="stylesheet" href="assets/css/meli.css">
-
+    <link rel="stylesheet" href="assets/css/meli.css?v=2">
     <style>
-        .about-page {
-            max-width: 1050px;
-            margin: 50px auto;
-            padding: 0 25px;
-            color: #382b25;
+        body {
+            background-color: #f6f1e7;
+            color: #2c1e1c;
+            margin: 0;
         }
 
-        .about-intro {
-            margin-bottom: 40px;
+        .meli-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 24px;
+            background-color: #f6f1e7;
+            border-bottom: 1px solid #e2d8c8;
         }
 
-        .about-intro .section-label {
-            letter-spacing: 2px;
-            font-size: 13px;
-            color: #8a786b;
+        .meli-brand img {
+            height: 42px !important;
+            width: auto !important;
+            max-width: 180px !important;
+            object-fit: contain;
+            display: block;
         }
 
-        .about-intro h1 {
-            color: #6D0808;
-            font-size: 46px;
-            margin: 10px 0;
+        .meli-about-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 52px 24px 72px;
         }
 
-        .about-intro p:not(.section-label) {
-            font-size: 17px;
+        .meli-about-eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7c6f64;
+            margin: 0 0 8px;
+        }
+
+        .meli-about-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 3.2vw, 2.7rem);
+            color: #5c0d11;
+            margin: 0 0 14px;
+            line-height: 1.15;
+        }
+
+        .meli-about-lead {
+            color: #4e4038;
+            font-size: 1.04rem;
             line-height: 1.7;
-            max-width: 750px;
+            max-width: 740px;
+            margin: 0 0 40px;
         }
 
-        .about-grid {
+        .meli-about-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 24px;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
-        .about-card {
-            background: white;
-            border: 1px solid #e0dcd3;
+        .meli-about-card {
+            background-color: #ffffff;
+            border: 1px solid #e2d8c8;
             padding: 28px;
         }
 
-        .about-card h2,
-        .about-cta h2 {
-            color: #6D0808;
-            font-size: 24px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 12px;
+        .meli-about-card h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.28rem;
+            color: #5c0d11;
+            margin: 0 0 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #efe8dc;
         }
 
-        .about-card ul {
-            padding-left: 20px;
-            line-height: 1.7;
+        .meli-about-card p,
+        .meli-about-card li {
+            font-size: 0.95rem;
+            color: #3a2b28;
+            line-height: 1.65;
         }
 
-        .about-card li {
-            margin-bottom: 12px;
+        .meli-about-card ul {
+            margin: 0;
+            padding-left: 18px;
         }
 
-        .about-cta {
-            background: white;
-            border: 1px solid #e0dcd3;
-            padding: 28px;
+        .meli-about-card li {
+            margin-bottom: 8px;
+        }
+
+        .meli-about-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        .meli-about-cta {
+            background-color: #ffffff;
+            border: 1px solid #e2d8c8;
+            padding: 32px 28px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 20px;
+            flex-wrap: wrap;
         }
 
-        .about-cta h2 {
-            border: none;
-            margin: 0 0 10px;
+        .meli-about-cta h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.35rem;
+            color: #5c0d11;
+            margin: 0 0 6px;
         }
 
-        .about-cta p {
-            color: #6b5a5a;
+        .meli-about-cta p {
+            margin: 0;
+            color: #5e5148;
+            font-size: 0.95rem;
         }
 
-        @media (max-width: 700px) {
-            .about-grid {
+        .meli-btn {
+            background-color: #6b1014;
+            color: #ffffff;
+            border: 1px solid #6b1014;
+            border-radius: 4px;
+            padding: 11px 24px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s ease;
+        }
+
+        .meli-btn:hover {
+            background-color: #4f0b0e;
+        }
+
+        @media (max-width: 760px) {
+            .meli-about-grid {
                 grid-template-columns: 1fr;
             }
 
-            .about-cta {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .about-intro h1 {
-                font-size: 36px;
+            .meli-about-wrap {
+                padding: 32px 16px 56px;
             }
         }
     </style>

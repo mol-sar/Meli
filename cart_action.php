@@ -320,8 +320,5 @@ try {
     $_SESSION['cart_error'] = $e->getMessage();
 }
 
-// Relative redirect for localhost and hosting
-
-header('Location: cart.php', true, 303);
-
+header('Location: cart.php');
 exit;

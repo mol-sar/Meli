@@ -6,8 +6,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/auth.php';
 require_once __DIR__ . '/app/UserRepository.php';
 
-requiredLogin();
-
+if (!isLoggedIn()) {
+    header('Location: login.php');
+    exit;
+}
 if (($_SESSION['role'] ?? '') !== 'member') {
     header('Location: admin/index.php');
     exit;
