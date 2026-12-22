@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/app/CartService.php';
+require_once __DIR__ . '/app/mailer.php';
 meli_start_session();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !meli_verify_csrf($_POST['csrf_token'] ?? null)) {
@@ -223,9 +224,24 @@ try {
     $clearCart = $pdo->prepare('DELETE FROM cart_items WHERE cart_id = :cart_id');
     $clearCart->execute(['cart_id' => $cartId]);
 
-        echo "<script>
+        if ($pdo->inTransaction()) {
+        $pdo->commit();
+    }
+
+    // Send order confirmation email (and log to storage/mail.log)
+    $userEmail = $_SESSION['email'] ?? 'customer@meli.local';
+    $userName  = $_SESSION['full_name'] ?? $_SESSION['name'] ?? 'Customer';
+    sendOrderConfirmationEmail(
+        $userEmail,
+        $userName,
+        $orderNumber,
+        (float) $amountPaid,
+        $cartItems ?? []
+    );
+
+    echo "<script>
         alert('Success! Your order {$orderNumber} is confirmed.');
-        window.location.href = '/meli/products.php';
+        window.location.href = '/meli/order_details.php?id={$orderId}';
     </script>";
     exit;
     

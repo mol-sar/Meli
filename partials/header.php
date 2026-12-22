@@ -17,6 +17,7 @@ require_once __DIR__ . '/../config/auth.php';
 
         <?php if(($_SESSION['role'] ?? '') === 'member'): ?>
             <a href="profile.php">My Profile</a>
+            <a href="orders.php">My Orders</a>
             <?php endif; ?>
 
         <form action="logout.php" method="POST" class="logout-form">
