@@ -50,6 +50,9 @@ $orders = (new OrderRepository())->getForUser((int) $_SESSION['user_id']);
                 </tbody>
             </table>
         <?php endif; ?>
+        <div style="margin-top: 20px;">
+        <a href="/meli/index.php" class="btn btn-secondary">Back to Homepage</a>
+        </div>
     </section>
 </main>
 </body>
