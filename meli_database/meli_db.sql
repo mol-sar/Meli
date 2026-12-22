@@ -6,7 +6,9 @@
   -- Generation Time: Dec 21, 2026 at 10:54 AM
   -- Server version: 10.4.32-MariaDB
   -- PHP Version: 8.2.12
-
+  
+ -- Implemented by Melkha 102678
+ 
   SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
   START TRANSACTION;
   SET time_zone = "+00:00";
